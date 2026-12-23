@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="BlockData" load_steps=3 format=3 uid="uid://f5x78m2wj7sh"]
+
+[ext_resource type="Script" uid="uid://cfsl8us8lvfxk" path="res://scripts/loot_entry.gd" id="1_h3nak"]
+[ext_resource type="Script" uid="uid://diibjl8msrtvl" path="res://scripts/block_data.gd" id="2_4un10"]
+
+[resource]
+script = ExtResource("2_4un10")
+block_name = "Tall Grass"
+source_id = 10
+atlas_coords = Vector2i(2, 4)
+durability = 0.05
+preferred_tool = 0
+solid = false
+is_soil = false
+has_gravity = false
+needs_soil = true
+grow_time = 0.0
+is_leaves = false
+sway_strength = 1.5
+sway_speed = 1.8
+is_plant = true
+bend_strength = 4.0
+bend_radius = 10.0
+fall_when_ignited = false
+required_tier = 0
+drop_self = false
+drop_item_file = ""
+drop_count = 1
+extra_drops = Array[ExtResource("1_h3nak")]([])
+interactable = false
+interact_range = 4.0
+crafting_grid = 0
+station = &""
+min_depth = 10
+max_depth = 999
+spawn_threshold = 0.6
+noise_offset = 0.0
+emits_light = false
+light_strength = 15
+light_radius = 8

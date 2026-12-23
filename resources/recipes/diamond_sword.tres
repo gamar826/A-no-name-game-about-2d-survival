@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="RecipeData" load_steps=6 format=3 uid="uid://qcmyv3v57lp4"]
+
+[ext_resource type="Script" uid="uid://br08d4r3k21qp" path="res://scripts/item_data.gd" id="1_y8er0"]
+[ext_resource type="Resource" uid="uid://dqvgddkleshq" path="res://resources/items/diamond_ore_item.tres" id="2_gmgxc"]
+[ext_resource type="Resource" uid="uid://c6c20n5nanpdg" path="res://resources/items/stick_item.tres" id="3_iwp8i"]
+[ext_resource type="Resource" uid="uid://ca4jpcwf8cg0r" path="res://resources/items/diamond_sword_item.tres" id="4_ohws0"]
+[ext_resource type="Script" uid="uid://d1gdlup57bu32" path="res://scripts/recipe_data.gd" id="5_6m85u"]
+
+[resource]
+script = ExtResource("5_6m85u")
+ingredients = Array[ExtResource("1_y8er0")]([ExtResource("2_gmgxc"), ExtResource("2_gmgxc"), ExtResource("3_iwp8i")])
+width = 1
+shapeless = false
+station = &"crafting_table"
+result = ExtResource("4_ohws0")
+result_count = 1

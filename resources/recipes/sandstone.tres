@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="RecipeData" load_steps=5 format=3 uid="uid://dt0a6aql8d6b2"]
+
+[ext_resource type="Resource" uid="uid://d1h2mcbh8w6lg" path="res://resources/items/sand_item.tres" id="kA"]
+[ext_resource type="Resource" uid="uid://03xeg2uhvwx5" path="res://resources/items/sandstone_item.tres" id="o"]
+[ext_resource type="Script" uid="uid://d1gdlup57bu32" path="res://scripts/recipe_data.gd" id="s"]
+[ext_resource type="Script" uid="uid://br08d4r3k21qp" path="res://scripts/item_data.gd" id="x"]
+
+[resource]
+script = ExtResource("s")
+ingredients = Array[ExtResource("x")]([ExtResource("kA"), ExtResource("kA"), ExtResource("kA"), ExtResource("kA")])
+width = 2
+shapeless = false
+station = &""
+result = ExtResource("o")
+result_count = 1

@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=7 format=3 uid="uid://caw2i66rf5uxi"]
+
+[ext_resource type="Resource" uid="uid://f5x78m2wj7sh" path="res://resources/blocks/tall_grass_block.tres" id="1_rsyx7"]
+[ext_resource type="Script" uid="uid://cfsl8us8lvfxk" path="res://scripts/loot_entry.gd" id="2_sow6l"]
+[ext_resource type="Texture2D" uid="uid://fjrwitmeasbs" path="res://assets/tilesets/items_atlas.png" id="3_qpyoh"]
+[ext_resource type="Script" uid="uid://br08d4r3k21qp" path="res://scripts/item_data.gd" id="4_m0oc2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hch6x"]
+atlas = ExtResource("3_qpyoh")
+region = Rect2(80, 80, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jo7q0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hch6x")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[resource]
+script = ExtResource("4_m0oc2")
+item_name = "Tall Grass"
+frames = SubResource("SpriteFrames_jo7q0")
+animation = &"default"
+max_stack = 64
+block = ExtResource("1_rsyx7")
+place_layer = 2
+tool_type = 0
+tool_tier = 0
+heal_amount = 0
+mining_speed = 1.0
+damage = 1.0
+max_durability = 0
+custom_swing = false
+swing_from_angle = 40.0
+swing_to_angle = 120.0
+swings_per_second = 4.0
+use_angle = 90.0
+use_duration = 0.18
+custom_drops = Array[ExtResource("2_sow6l")]([])
+has_gravity = false
+is_explosive = false
+explosion_size = 3
+ignitable = true
+fuse_seconds = 3.0
+dropped_light_strength = 0.0
+dropped_light_radius = 5.0
+held_light_strength = 0.0
+held_light_radius = 8.0

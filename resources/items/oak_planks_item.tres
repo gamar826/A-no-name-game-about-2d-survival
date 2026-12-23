@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=8 format=3 uid="uid://bprg77uol4wsn"]
+
+[ext_resource type="Script" uid="uid://cfsl8us8lvfxk" path="res://scripts/loot_entry.gd" id="2_88lhw"]
+[ext_resource type="Texture2D" uid="uid://fjrwitmeasbs" path="res://assets/tilesets/items_atlas.png" id="2_ud43k"]
+[ext_resource type="Resource" uid="uid://c3cj8votwue5d" path="res://resources/blocks/oak_planks_block.tres" id="b"]
+[ext_resource type="Script" uid="uid://br08d4r3k21qp" path="res://scripts/item_data.gd" id="s"]
+
+[sub_resource type="Resource" id="Resource_6dyun"]
+script = ExtResource("2_88lhw")
+item_file = ""
+chance = 1.0
+count = 1
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_88lhw"]
+atlas = ExtResource("2_ud43k")
+region = Rect2(64, 64, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6dyun"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_88lhw")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[resource]
+script = ExtResource("s")
+item_name = "Oak Planks"
+frames = SubResource("SpriteFrames_6dyun")
+animation = &"default"
+max_stack = 64
+block = ExtResource("b")
+place_layer = 0
+tool_type = 0
+tool_tier = 0
+heal_amount = 0
+mining_speed = 1.0
+damage = 1.0
+max_durability = 0
+custom_swing = false
+swing_from_angle = 40.0
+swing_to_angle = 120.0
+swings_per_second = 4.0
+use_angle = 90.0
+use_duration = 0.18
+custom_drops = Array[ExtResource("2_88lhw")]([SubResource("Resource_6dyun")])
+has_gravity = false
+is_explosive = false
+explosion_size = 3
+ignitable = true
+fuse_seconds = 3.0
+dropped_light_strength = 0.0
+dropped_light_radius = 5.0
+held_light_strength = 0.0
+held_light_radius = 8.0

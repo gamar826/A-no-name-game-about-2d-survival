@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="RecipeData" load_steps=6 format=3 uid="uid://dc0uhov0cfpap"]
+
+[ext_resource type="Script" uid="uid://br08d4r3k21qp" path="res://scripts/item_data.gd" id="1_6pd27"]
+[ext_resource type="Resource" uid="uid://bprg77uol4wsn" path="res://resources/items/oak_planks_item.tres" id="2_pkp7x"]
+[ext_resource type="Resource" uid="uid://c6c20n5nanpdg" path="res://resources/items/stick_item.tres" id="3_y8bwm"]
+[ext_resource type="Resource" uid="uid://c07xvqt8rfqlm" path="res://resources/items/wooden_pickaxe_item.tres" id="4_jo665"]
+[ext_resource type="Script" uid="uid://d1gdlup57bu32" path="res://scripts/recipe_data.gd" id="5_1feaf"]
+
+[resource]
+script = ExtResource("5_1feaf")
+ingredients = Array[ExtResource("1_6pd27")]([ExtResource("2_pkp7x"), ExtResource("2_pkp7x"), ExtResource("2_pkp7x"), null, ExtResource("3_y8bwm"), null, null, ExtResource("3_y8bwm"), null])
+width = 3
+shapeless = false
+station = &"crafting_table"
+result = ExtResource("4_jo665")
+result_count = 1

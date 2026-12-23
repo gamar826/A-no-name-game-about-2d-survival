@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=8 format=3 uid="uid://dxlcldv3wlthd"]
+
+[ext_resource type="Script" uid="uid://cfsl8us8lvfxk" path="res://scripts/loot_entry.gd" id="2_f6s30"]
+[ext_resource type="Texture2D" uid="uid://fjrwitmeasbs" path="res://assets/tilesets/items_atlas.png" id="2_lwbfm"]
+[ext_resource type="Resource" uid="uid://hmbiog0kic02" path="res://resources/blocks/stone_bricks_block.tres" id="b"]
+[ext_resource type="Script" uid="uid://br08d4r3k21qp" path="res://scripts/item_data.gd" id="s"]
+
+[sub_resource type="Resource" id="Resource_qpeu2"]
+script = ExtResource("2_f6s30")
+item_file = ""
+chance = 1.0
+count = 1
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f6s30"]
+atlas = ExtResource("2_lwbfm")
+region = Rect2(64, 80, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qpeu2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f6s30")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[resource]
+script = ExtResource("s")
+item_name = "Stone Bricks"
+frames = SubResource("SpriteFrames_qpeu2")
+animation = &"default"
+max_stack = 64
+block = ExtResource("b")
+place_layer = 0
+tool_type = 0
+tool_tier = 0
+heal_amount = 0
+mining_speed = 1.0
+damage = 1.0
+max_durability = 0
+custom_swing = false
+swing_from_angle = 40.0
+swing_to_angle = 120.0
+swings_per_second = 4.0
+use_angle = 90.0
+use_duration = 0.18
+custom_drops = Array[ExtResource("2_f6s30")]([SubResource("Resource_qpeu2")])
+has_gravity = false
+is_explosive = false
+explosion_size = 3
+ignitable = true
+fuse_seconds = 3.0
+dropped_light_strength = 0.0
+dropped_light_radius = 5.0
+held_light_strength = 0.0
+held_light_radius = 8.0

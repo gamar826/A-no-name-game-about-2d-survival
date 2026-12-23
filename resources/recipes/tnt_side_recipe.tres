@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="RecipeData" load_steps=5 format=3 uid="uid://bdugrathls0t"]
+
+[ext_resource type="Script" uid="uid://br08d4r3k21qp" path="res://scripts/item_data.gd" id="1_k86in"]
+[ext_resource type="Resource" uid="uid://ompf347jfhlc" path="res://resources/items/cobblestone_item.tres" id="2_ftgb1"]
+[ext_resource type="Script" uid="uid://d1gdlup57bu32" path="res://scripts/recipe_data.gd" id="2_puxd3"]
+[ext_resource type="Resource" uid="uid://byepq6cekgsua" path="res://resources/items/tnt_side_item.tres" id="3_0plsu"]
+
+[resource]
+script = ExtResource("2_puxd3")
+ingredients = Array[ExtResource("1_k86in")]([ExtResource("2_ftgb1"), null, ExtResource("2_ftgb1")])
+width = 2
+shapeless = false
+station = &""
+result = ExtResource("3_0plsu")
+result_count = 4
+metadata/_custom_type_script = "uid://d1gdlup57bu32"

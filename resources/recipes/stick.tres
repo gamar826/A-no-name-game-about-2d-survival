@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="RecipeData" load_steps=5 format=3 uid="uid://jf7lhluniy00"]
+
+[ext_resource type="Resource" uid="uid://bprg77uol4wsn" path="res://resources/items/oak_planks_item.tres" id="kP"]
+[ext_resource type="Resource" uid="uid://c6c20n5nanpdg" path="res://resources/items/stick_item.tres" id="o"]
+[ext_resource type="Script" uid="uid://d1gdlup57bu32" path="res://scripts/recipe_data.gd" id="s"]
+[ext_resource type="Script" uid="uid://br08d4r3k21qp" path="res://scripts/item_data.gd" id="x"]
+
+[resource]
+script = ExtResource("s")
+ingredients = Array[ExtResource("x")]([ExtResource("kP"), ExtResource("kP")])
+width = 1
+shapeless = true
+station = &""
+result = ExtResource("o")
+result_count = 4

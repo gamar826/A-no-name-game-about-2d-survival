@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="BlockData" load_steps=3 format=3 uid="uid://d0bnomi613yf0"]
+
+[ext_resource type="Script" uid="uid://cfsl8us8lvfxk" path="res://scripts/loot_entry.gd" id="1_y22se"]
+[ext_resource type="Script" uid="uid://diibjl8msrtvl" path="res://scripts/block_data.gd" id="2_5r7yk"]
+
+[resource]
+script = ExtResource("2_5r7yk")
+block_name = "Gravel"
+source_id = 10
+atlas_coords = Vector2i(0, 2)
+durability = 0.4
+preferred_tool = 0
+solid = true
+is_soil = false
+has_gravity = true
+needs_soil = false
+grow_time = 0.0
+is_leaves = false
+sway_strength = 0.6
+sway_speed = 1.8
+is_plant = false
+bend_strength = 4.0
+bend_radius = 10.0
+fall_when_ignited = false
+required_tier = 0
+drop_self = true
+drop_item_file = ""
+drop_count = 1
+extra_drops = Array[ExtResource("1_y22se")]([])
+interactable = false
+interact_range = 4.0
+crafting_grid = 0
+station = &""
+min_depth = 10
+max_depth = 999
+spawn_threshold = 0.6
+noise_offset = 0.0
+emits_light = false
+light_strength = 15
+light_radius = 8
+metadata/_custom_type_script = "uid://diibjl8msrtvl"

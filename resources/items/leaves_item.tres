@@ -1,0 +1,68 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=11 format=3 uid="uid://ckohawlnkdk7h"]
+
+[ext_resource type="Texture2D" uid="uid://fjrwitmeasbs" path="res://assets/tilesets/items_atlas.png" id="2_2403e"]
+[ext_resource type="Script" uid="uid://cfsl8us8lvfxk" path="res://scripts/loot_entry.gd" id="2_yyr2u"]
+[ext_resource type="Resource" uid="uid://dyj1nbhc54g6k" path="res://resources/items/oak_sapling_item.tres" id="3_e6pi8"]
+[ext_resource type="Resource" uid="uid://chp7tfwaym25t" path="res://resources/items/apple_item.tres" id="4_enret"]
+[ext_resource type="Resource" uid="uid://dqj280uib41st" path="res://resources/blocks/leaves_block.tres" id="b"]
+[ext_resource type="Script" uid="uid://br08d4r3k21qp" path="res://scripts/item_data.gd" id="s"]
+
+[sub_resource type="Resource" id="Resource_05iby"]
+script = ExtResource("2_yyr2u")
+item = ExtResource("3_e6pi8")
+item_file = ""
+chance = 0.1
+count = 1
+
+[sub_resource type="Resource" id="Resource_1e0cl"]
+script = ExtResource("2_yyr2u")
+item = ExtResource("4_enret")
+item_file = ""
+chance = 0.05
+count = 1
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yyr2u"]
+atlas = ExtResource("2_2403e")
+region = Rect2(32, 64, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_e6pi8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yyr2u")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[resource]
+script = ExtResource("s")
+item_name = "Leaves"
+frames = SubResource("SpriteFrames_e6pi8")
+animation = &"default"
+max_stack = 64
+block = ExtResource("b")
+place_layer = 0
+tool_type = 0
+tool_tier = 0
+heal_amount = 0
+mining_speed = 1.0
+damage = 1.0
+max_durability = 0
+custom_swing = false
+swing_from_angle = 40.0
+swing_to_angle = 120.0
+swings_per_second = 4.0
+use_angle = 90.0
+use_duration = 0.18
+custom_drops = Array[ExtResource("2_yyr2u")]([SubResource("Resource_05iby"), SubResource("Resource_1e0cl")])
+has_gravity = false
+is_explosive = false
+explosion_size = 3
+ignitable = true
+fuse_seconds = 3.0
+dropped_light_strength = 0.0
+dropped_light_radius = 5.0
+held_light_strength = 0.0
+held_light_radius = 8.0

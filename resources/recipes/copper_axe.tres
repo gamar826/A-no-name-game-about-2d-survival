@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="RecipeData" load_steps=6 format=3 uid="uid://bwvxtxl8o1hcf"]
+
+[ext_resource type="Resource" uid="uid://dnhh6x02o13r5" path="res://resources/items/copper_ingot_item.tres" id="kM"]
+[ext_resource type="Resource" uid="uid://c6c20n5nanpdg" path="res://resources/items/stick_item.tres" id="kS"]
+[ext_resource type="Resource" uid="uid://bboqd6pm2hcrw" path="res://resources/items/copper_axe_item.tres" id="o"]
+[ext_resource type="Script" uid="uid://d1gdlup57bu32" path="res://scripts/recipe_data.gd" id="s"]
+[ext_resource type="Script" uid="uid://br08d4r3k21qp" path="res://scripts/item_data.gd" id="x"]
+
+[resource]
+script = ExtResource("s")
+ingredients = Array[ExtResource("x")]([ExtResource("kM"), ExtResource("kM"), ExtResource("kM"), ExtResource("kS"), null, ExtResource("kS")])
+width = 2
+shapeless = false
+station = &"crafting_table"
+result = ExtResource("o")
+result_count = 1

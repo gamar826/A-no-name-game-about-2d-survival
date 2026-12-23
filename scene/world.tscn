@@ -1,0 +1,78 @@
+[gd_scene load_steps=27 format=3 uid="uid://bui2fkq0lc6dt"]
+
+[ext_resource type="Script" uid="uid://blnuoa2hkceov" path="res://scripts/world_gen.gd" id="2_tlwt5"]
+[ext_resource type="Script" uid="uid://diibjl8msrtvl" path="res://scripts/block_data.gd" id="3_m5mgf"]
+[ext_resource type="Resource" uid="uid://ddct6ankgnt5e" path="res://resources/blocks/grass_block.tres" id="4_yur6x"]
+[ext_resource type="Resource" uid="uid://o52dmd38pq5h" path="res://resources/blocks/dirt_block.tres" id="5_7ghph"]
+[ext_resource type="Resource" uid="uid://b0pmw2rdprg7s" path="res://resources/blocks/diamond_ore_block.tres" id="5_e4vd1"]
+[ext_resource type="Resource" uid="uid://bg4kpbxi1wydo" path="res://resources/blocks/gold_ore_block.tres" id="6_1402k"]
+[ext_resource type="Resource" uid="uid://bsc7naim7q2bw" path="res://resources/blocks/stone_block.tres" id="6_na5tu"]
+[ext_resource type="Resource" uid="uid://d2516x37uf6xi" path="res://resources/blocks/oak_log_block.tres" id="7_jsnws"]
+[ext_resource type="Resource" uid="uid://kclk2jpulaas" path="res://resources/blocks/iron_ore_block.tres" id="7_ol7uo"]
+[ext_resource type="Resource" uid="uid://ca27rywytvyok" path="res://resources/blocks/copper_ore_block.tres" id="8_a7xoa"]
+[ext_resource type="Resource" uid="uid://dqj280uib41st" path="res://resources/blocks/leaves_block.tres" id="8_f345f"]
+[ext_resource type="Resource" uid="uid://cgdtas2fhcxmn" path="res://resources/blocks/bedrock_block.tres" id="9_bqa5m"]
+[ext_resource type="Resource" uid="uid://dutcxcu5w57wm" path="res://resources/blocks/coal_ore_block.tres" id="9_vme25"]
+[ext_resource type="Resource" uid="uid://dvmtj62uy48vk" path="res://resources/blocks/short_grass_block.tres" id="16_a81yy"]
+[ext_resource type="Resource" uid="uid://dgnye5ibw2hwu" path="res://resources/blocks/sand_block.tres" id="16_oiypb"]
+[ext_resource type="Script" uid="uid://brjefx2frbl32" path="res://scripts/sky_background.gd" id="16_tmyho"]
+[ext_resource type="Resource" uid="uid://c16dj2uygx25w" path="res://resources/blocks/snow_block.tres" id="17_a81yy"]
+[ext_resource type="Resource" uid="uid://f5x78m2wj7sh" path="res://resources/blocks/tall_grass_block.tres" id="17_qfj6m"]
+[ext_resource type="Texture2D" uid="uid://dfqjfm4p2wt4h" path="res://assets/clouds/small_clouds1.png" id="17_vme25"]
+[ext_resource type="Texture2D" uid="uid://83i6a5g80xke" path="res://assets/clouds/small_clouds2.png" id="18_oiypb"]
+[ext_resource type="Texture2D" uid="uid://l7kto3bnc8jy" path="res://assets/clouds/small_clouds3.png" id="19_a81yy"]
+[ext_resource type="Texture2D" uid="uid://de0hfxfqqmfsw" path="res://assets/clouds/small_clouds4.png" id="20_a7xoa"]
+[ext_resource type="Texture2D" uid="uid://mqsgtkengejd" path="res://assets/clouds/small_clouds5.png" id="21_vme25"]
+[ext_resource type="Texture2D" uid="uid://b27tnf0hy03b1" path="res://assets/clouds/large_clouds1.png" id="22_vme25"]
+
+[sub_resource type="TileSet" id="TileSet_emkrx"]
+tile_size = Vector2i(8, 8)
+physics_layer_0/collision_layer = 1
+
+[sub_resource type="TileSet" id="TileSet_w4qq1"]
+tile_size = Vector2i(8, 8)
+physics_layer_0/collision_layer = 1
+
+[node name="tilemap" type="TileMapLayer" node_paths=PackedStringArray("first_layer")]
+tile_set = SubResource("TileSet_emkrx")
+script = ExtResource("2_tlwt5")
+first_layer = NodePath("BackgroundWalls")
+tile_size = 16
+canopy_min_light = 15
+sunlight_falloff = 10
+surface_base_y = 64
+terrain_amplitude = 19
+min_tree_height = 6
+underground_blocks = Array[ExtResource("3_m5mgf")]([ExtResource("5_e4vd1"), ExtResource("6_1402k"), ExtResource("7_ol7uo"), ExtResource("8_a7xoa"), ExtResource("9_vme25")])
+grass_block = ExtResource("4_yur6x")
+dirt_block = ExtResource("5_7ghph")
+stone_block = ExtResource("6_na5tu")
+log_block = ExtResource("7_jsnws")
+leaves_block = ExtResource("8_f345f")
+bedrock_block = ExtResource("9_bqa5m")
+sand_block = ExtResource("16_oiypb")
+snow_block = ExtResource("17_a81yy")
+short_grass_block = ExtResource("16_a81yy")
+tall_grass_block = ExtResource("17_qfj6m")
+short_grass_density = 0.45
+
+[node name="BackgroundWalls" type="TileMapLayer" parent="."]
+modulate = Color(0.381703, 0.381703, 0.381703, 1)
+z_index = -1
+tile_set = SubResource("TileSet_w4qq1")
+
+[node name="SKYBG" type="CanvasLayer" parent="."]
+script = ExtResource("16_tmyho")
+surface_top = Color(0.461191, 0.651983, 0.961427, 1)
+surface_bottom = Color(0.730767, 0.836459, 1, 1)
+cave_top = Color(0.25811, 0.190684, 0.188783, 1)
+cave_start_depth = 5.0
+small_clouds = Array[Texture2D]([ExtResource("18_oiypb"), ExtResource("19_a81yy"), ExtResource("20_a7xoa")])
+mid_clouds = Array[Texture2D]([ExtResource("21_vme25"), ExtResource("17_vme25")])
+large_clouds = Array[Texture2D]([ExtResource("22_vme25")])
+small_count = 5
+mid_count = 3
+large_count = 1
+cloud_scale = 1.0
+cloud_height = Vector2(0.02, 0.4)
+cloud_tint = Color(1, 1, 1, 0.501961)

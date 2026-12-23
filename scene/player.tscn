@@ -1,0 +1,726 @@
+[gd_scene load_steps=81 format=3 uid="uid://clbdoouuv3dis"]
+
+[ext_resource type="Script" uid="uid://1nujgbtpscpc" path="res://scripts/player.gd" id="1_4flbx"]
+[ext_resource type="Texture2D" uid="uid://rh5ijo34a701" path="res://assets/player/head.png" id="2_4reak"]
+[ext_resource type="Texture2D" uid="uid://c7yq3cvugub4q" path="res://assets/player/body.png" id="3_wt23p"]
+[ext_resource type="Texture2D" uid="uid://b76f1p7hwsdvk" path="res://assets/player/hand.png" id="4_k8m7u"]
+[ext_resource type="Resource" uid="uid://b00lepdmtpc80" path="res://resources/items/diamond_axe_item.tres" id="8_jrjdb"]
+[ext_resource type="Script" uid="uid://b7daoefspbb3e" path="res://scripts/player_builder.gd" id="9_2fvbb"]
+[ext_resource type="Resource" uid="uid://dqvgddkleshq" path="res://resources/items/diamond_ore_item.tres" id="9_kk4ol"]
+[ext_resource type="Script" uid="uid://br08d4r3k21qp" path="res://scripts/item_data.gd" id="9_l1uwf"]
+[ext_resource type="Resource" uid="uid://bmsutg6vgayb" path="res://resources/items/diamond_pickaxe_item.tres" id="10_4reak"]
+[ext_resource type="PackedScene" uid="uid://bui2fkq0lc6dt" path="res://scene/world.tscn" id="10_ihjo1"]
+[ext_resource type="Resource" uid="uid://gvptsc4gh5fo" path="res://resources/items/diamond_shovel_item.tres" id="11_wt23p"]
+[ext_resource type="Script" uid="uid://cfyhxgymdu2qg" path="res://scripts/tile_cursor.gd" id="12_dk1vr"]
+[ext_resource type="Texture2D" uid="uid://bdsuryg3sbqtg" path="res://assets/slot.png" id="12_k8m7u"]
+[ext_resource type="Resource" uid="uid://byepq6cekgsua" path="res://resources/items/tnt_side_item.tres" id="12_qucqc"]
+[ext_resource type="PackedScene" uid="uid://cd06kqw26ljb8" path="res://scene/pause_menu.tscn" id="13_k8m7u"]
+[ext_resource type="Texture2D" uid="uid://ckd3o5lr3djd" path="res://assets/slot_selected.png" id="13_qucqc"]
+[ext_resource type="Resource" uid="uid://dt0bekajdkipn" path="res://resources/items/iron_axe_item.tres" id="13_xsw3c"]
+[ext_resource type="Texture2D" uid="uid://b7vhm1v0b83l8" path="res://assets/full_heart.png" id="15_8ie14"]
+[ext_resource type="Resource" uid="uid://ca4jpcwf8cg0r" path="res://resources/items/diamond_sword_item.tres" id="15_n3008"]
+[ext_resource type="Texture2D" uid="uid://d1w3fo3ol5euq" path="res://assets/half_heart.png" id="16_pk8el"]
+[ext_resource type="Resource" uid="uid://br2n8y8wpi6ig" path="res://resources/items/torch_item.tres" id="16_wpsxb"]
+[ext_resource type="Texture2D" uid="uid://c21ku1ugd32es" path="res://assets/empty_heart.png" id="17_3vgh4"]
+[ext_resource type="Script" uid="uid://o2gy5bdfjrof" path="res://scripts/character_rig.gd" id="19_4reak"]
+[ext_resource type="Script" uid="uid://ckeyeydpe7wo1" path="res://scripts/rig_animation.gd" id="20_k8m7u"]
+[ext_resource type="Script" uid="uid://uw5y78gncrku" path="res://scripts/rig_track.gd" id="21_qucqc"]
+[ext_resource type="Texture2D" uid="uid://clxlxwn0pmx6h" path="res://assets/player/leg.png" id="23_qucqc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hqtel"]
+size = Vector2(6, 30)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_k8m7u"]
+load_path = "res://.godot/imported/destroy_stage_0.png-748ce5d0ed9b521529049c9ea70458a0.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_qucqc"]
+load_path = "res://.godot/imported/destroy_stage_1.png-3ee175852f2f0237a2d7ddf94df23476.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_xsw3c"]
+load_path = "res://.godot/imported/destroy_stage_2.png-192151ae0274ab11a0ad66b0fec61643.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_l1uwf"]
+load_path = "res://.godot/imported/destroy_stage_3.png-d4506e57f79c0dcb801d50a4fdc89047.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_8ie14"]
+load_path = "res://.godot/imported/destroy_stage_4.png-c8e1d7cf05be0c578baeb0ef40454398.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_pk8el"]
+load_path = "res://.godot/imported/destroy_stage_5.png-f2b263a57620c608d96e157cbcb429e9.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_3vgh4"]
+load_path = "res://.godot/imported/destroy_stage_6.png-074ce0f02882c2718a89712155833a3a.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_h3knh"]
+load_path = "res://.godot/imported/destroy_stage_7.png-b0fb354c0b0f10d108e2b56464177d74.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_n3008"]
+load_path = "res://.godot/imported/destroy_stage_8.png-7ffeffcaa56201a5e0ac877f566cddcf.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_wpsxb"]
+load_path = "res://.godot/imported/destroy_stage_9.png-ff54583509f2994133c4393251364b7e.ctex"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h3knh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_k8m7u")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_qucqc")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_xsw3c")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_l1uwf")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_8ie14")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_pk8el")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_3vgh4")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_h3knh")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_n3008")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_wpsxb")
+}],
+"loop": false,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Resource" id="Resource_xsw3c"]
+script = ExtResource("21_qucqc")
+part = 2
+from_degrees = -2.0
+to_degrees = 3.0
+from_offset = Vector2(0, 0)
+to_offset = Vector2(0, 0)
+transition = 1
+easing = 2
+ping_pong = true
+phase = 0.0
+additive = false
+aim_at_mouse = false
+
+[sub_resource type="Resource" id="Resource_l1uwf"]
+script = ExtResource("21_qucqc")
+part = 3
+from_degrees = 2.0
+to_degrees = -3.0
+from_offset = Vector2(0, 0)
+to_offset = Vector2(0, 0)
+transition = 1
+easing = 2
+ping_pong = true
+phase = 0.0
+additive = false
+aim_at_mouse = false
+
+[sub_resource type="Resource" id="Resource_8ie14"]
+script = ExtResource("20_k8m7u")
+name = &"idle"
+duration = 3.0
+speed = 1.0
+loop = true
+tracks = Array[ExtResource("21_qucqc")]([SubResource("Resource_xsw3c"), SubResource("Resource_l1uwf")])
+
+[sub_resource type="Resource" id="Resource_pk8el"]
+script = ExtResource("21_qucqc")
+part = 2
+from_degrees = -35.0
+to_degrees = 35.0
+from_offset = Vector2(0, 0)
+to_offset = Vector2(0, 0)
+transition = 1
+easing = 2
+ping_pong = true
+phase = 0.5
+additive = false
+aim_at_mouse = false
+
+[sub_resource type="Resource" id="Resource_3vgh4"]
+script = ExtResource("21_qucqc")
+part = 3
+from_degrees = -35.0
+to_degrees = 35.0
+from_offset = Vector2(0, 0)
+to_offset = Vector2(0, 0)
+transition = 1
+easing = 2
+ping_pong = true
+phase = 0.0
+additive = false
+aim_at_mouse = false
+
+[sub_resource type="Resource" id="Resource_h3knh"]
+script = ExtResource("21_qucqc")
+part = 4
+from_degrees = -35.0
+to_degrees = 35.0
+from_offset = Vector2(0, 0)
+to_offset = Vector2(0, 0)
+transition = 1
+easing = 2
+ping_pong = true
+phase = 0.0
+additive = false
+aim_at_mouse = false
+
+[sub_resource type="Resource" id="Resource_n3008"]
+script = ExtResource("21_qucqc")
+part = 5
+from_degrees = -35.0
+to_degrees = 35.0
+from_offset = Vector2(0, 0)
+to_offset = Vector2(0, 0)
+transition = 1
+easing = 2
+ping_pong = true
+phase = 0.5
+additive = false
+aim_at_mouse = false
+
+[sub_resource type="Resource" id="Resource_wpsxb"]
+script = ExtResource("20_k8m7u")
+name = &"walk"
+duration = 0.7
+speed = 2.0
+loop = true
+tracks = Array[ExtResource("21_qucqc")]([SubResource("Resource_pk8el"), SubResource("Resource_3vgh4"), SubResource("Resource_h3knh"), SubResource("Resource_n3008")])
+
+[sub_resource type="Resource" id="Resource_rt08c"]
+script = ExtResource("21_qucqc")
+part = 2
+from_degrees = 25.0
+to_degrees = 25.0
+from_offset = Vector2(0, 0)
+to_offset = Vector2(0, 0)
+transition = 1
+easing = 2
+ping_pong = true
+phase = 0.0
+additive = false
+aim_at_mouse = false
+
+[sub_resource type="Resource" id="Resource_6vs06"]
+script = ExtResource("21_qucqc")
+part = 3
+from_degrees = -25.0
+to_degrees = -25.0
+from_offset = Vector2(0, 0)
+to_offset = Vector2(0, 0)
+transition = 1
+easing = 2
+ping_pong = true
+phase = 0.0
+additive = false
+aim_at_mouse = false
+
+[sub_resource type="Resource" id="Resource_4uieu"]
+script = ExtResource("21_qucqc")
+part = 4
+from_degrees = 15.0
+to_degrees = 15.0
+from_offset = Vector2(0, 0)
+to_offset = Vector2(0, 0)
+transition = 1
+easing = 2
+ping_pong = true
+phase = 0.0
+additive = false
+aim_at_mouse = false
+
+[sub_resource type="Resource" id="Resource_5wapc"]
+script = ExtResource("21_qucqc")
+part = 5
+from_degrees = -15.0
+to_degrees = -15.0
+from_offset = Vector2(0, 0)
+to_offset = Vector2(0, 0)
+transition = 1
+easing = 2
+ping_pong = true
+phase = 0.0
+additive = false
+aim_at_mouse = false
+
+[sub_resource type="Resource" id="Resource_xj5ck"]
+script = ExtResource("20_k8m7u")
+name = &"jump"
+duration = 1.0
+speed = 1.0
+loop = true
+tracks = Array[ExtResource("21_qucqc")]([SubResource("Resource_rt08c"), SubResource("Resource_6vs06"), SubResource("Resource_4uieu"), SubResource("Resource_5wapc")])
+
+[sub_resource type="Resource" id="Resource_6lu7o"]
+script = ExtResource("21_qucqc")
+part = 1
+from_degrees = -12.0
+to_degrees = -12.0
+from_offset = Vector2(0, 0)
+to_offset = Vector2(0, 0)
+transition = 1
+easing = 2
+ping_pong = true
+phase = 0.0
+additive = false
+aim_at_mouse = false
+
+[sub_resource type="Resource" id="Resource_8rkx0"]
+script = ExtResource("21_qucqc")
+part = 2
+from_degrees = -10.0
+to_degrees = -4.0
+from_offset = Vector2(3, 0)
+to_offset = Vector2(3, 0)
+transition = 1
+easing = 2
+ping_pong = true
+phase = 0.0
+additive = false
+aim_at_mouse = false
+
+[sub_resource type="Resource" id="Resource_wyue1"]
+script = ExtResource("21_qucqc")
+part = 3
+from_degrees = -10.0
+to_degrees = -4.0
+from_offset = Vector2(3, 0)
+to_offset = Vector2(3, 0)
+transition = 1
+easing = 2
+ping_pong = true
+phase = 0.0
+additive = false
+aim_at_mouse = false
+
+[sub_resource type="Resource" id="Resource_oyaf6"]
+script = ExtResource("21_qucqc")
+part = 4
+from_degrees = -15.0
+to_degrees = -10.0
+from_offset = Vector2(0, 0)
+to_offset = Vector2(0, 0)
+transition = 1
+easing = 2
+ping_pong = true
+phase = 0.0
+additive = false
+aim_at_mouse = false
+
+[sub_resource type="Resource" id="Resource_mtygy"]
+script = ExtResource("21_qucqc")
+part = 5
+from_degrees = -20.0
+to_degrees = -15.0
+from_offset = Vector2(0, 0)
+to_offset = Vector2(0, 0)
+transition = 1
+easing = 2
+ping_pong = true
+phase = 0.0
+additive = false
+aim_at_mouse = false
+
+[sub_resource type="Resource" id="Resource_k8m7u"]
+script = ExtResource("21_qucqc")
+part = 0
+from_degrees = 0.0
+to_degrees = 0.0
+from_offset = Vector2(3, 0.5)
+to_offset = Vector2(3, 0.5)
+transition = 1
+easing = 2
+ping_pong = true
+phase = 0.0
+additive = false
+aim_at_mouse = false
+metadata/_custom_type_script = "uid://uw5y78gncrku"
+
+[sub_resource type="Resource" id="Resource_fmxba"]
+script = ExtResource("20_k8m7u")
+name = &"fly"
+duration = 2.0
+speed = 1.0
+loop = true
+tracks = Array[ExtResource("21_qucqc")]([SubResource("Resource_6lu7o"), SubResource("Resource_8rkx0"), SubResource("Resource_wyue1"), SubResource("Resource_oyaf6"), SubResource("Resource_mtygy"), SubResource("Resource_k8m7u")])
+
+[sub_resource type="Resource" id="Resource_n8hgv"]
+script = ExtResource("21_qucqc")
+part = 0
+from_degrees = 0.0
+to_degrees = 0.0
+from_offset = Vector2(4, 2)
+to_offset = Vector2(4, 2)
+transition = 1
+easing = 2
+ping_pong = true
+phase = 0.0
+additive = true
+aim_at_mouse = false
+
+[sub_resource type="Resource" id="Resource_od4qb"]
+script = ExtResource("21_qucqc")
+part = 1
+from_degrees = -25.0
+to_degrees = -25.0
+from_offset = Vector2(0, 1)
+to_offset = Vector2(0, 1)
+transition = 1
+easing = 2
+ping_pong = true
+phase = 0.0
+additive = true
+aim_at_mouse = false
+
+[sub_resource type="Resource" id="Resource_wsvhi"]
+script = ExtResource("21_qucqc")
+part = 2
+from_degrees = 15.0
+to_degrees = 15.0
+from_offset = Vector2(4, 1)
+to_offset = Vector2(4, 1)
+transition = 1
+easing = 2
+ping_pong = true
+phase = 0.0
+additive = true
+aim_at_mouse = false
+
+[sub_resource type="Resource" id="Resource_slqdk"]
+script = ExtResource("21_qucqc")
+part = 3
+from_degrees = 15.0
+to_degrees = 15.0
+from_offset = Vector2(4, 1)
+to_offset = Vector2(4, 1)
+transition = 1
+easing = 2
+ping_pong = true
+phase = 0.0
+additive = true
+aim_at_mouse = false
+
+[sub_resource type="Resource" id="Resource_1yrng"]
+script = ExtResource("20_k8m7u")
+name = &"crouch"
+duration = 1.0
+speed = 1.0
+loop = true
+tracks = Array[ExtResource("21_qucqc")]([SubResource("Resource_n8hgv"), SubResource("Resource_od4qb"), SubResource("Resource_wsvhi"), SubResource("Resource_slqdk")])
+
+[sub_resource type="Resource" id="Resource_acav1"]
+script = ExtResource("21_qucqc")
+part = 2
+from_degrees = -30.0
+to_degrees = 35.0
+from_offset = Vector2(0, 0)
+to_offset = Vector2(0, 0)
+transition = 1
+easing = 2
+ping_pong = true
+phase = 0.0
+additive = false
+aim_at_mouse = true
+
+[sub_resource type="Resource" id="Resource_36u8p"]
+script = ExtResource("20_k8m7u")
+name = &"break"
+duration = 0.28
+speed = 1.2
+loop = true
+tracks = Array[ExtResource("21_qucqc")]([SubResource("Resource_acav1")])
+
+[sub_resource type="Resource" id="Resource_rtno0"]
+script = ExtResource("21_qucqc")
+part = 2
+from_degrees = -10.0
+to_degrees = 25.0
+from_offset = Vector2(0, 0)
+to_offset = Vector2(0, 0)
+transition = 0
+easing = 3
+ping_pong = true
+phase = 0.0
+additive = true
+aim_at_mouse = true
+
+[sub_resource type="Resource" id="Resource_x6a6d"]
+script = ExtResource("20_k8m7u")
+name = &"place"
+duration = 0.22
+speed = 1.4
+loop = false
+tracks = Array[ExtResource("21_qucqc")]([SubResource("Resource_rtno0")])
+
+[sub_resource type="Resource" id="Resource_m5j3d"]
+script = ExtResource("21_qucqc")
+part = 2
+from_degrees = 10.0
+to_degrees = 80.0
+from_offset = Vector2(0, 0)
+to_offset = Vector2(0, 0)
+transition = 1
+easing = 2
+ping_pong = true
+phase = 0.0
+additive = false
+aim_at_mouse = false
+
+[sub_resource type="Resource" id="Resource_uk2jd"]
+script = ExtResource("20_k8m7u")
+name = &"interact"
+duration = 0.3
+speed = 1.0
+loop = false
+tracks = Array[ExtResource("21_qucqc")]([SubResource("Resource_m5j3d")])
+
+[sub_resource type="Resource" id="Resource_c8aaj"]
+script = ExtResource("21_qucqc")
+part = 2
+from_degrees = 90.0
+to_degrees = 115.0
+from_offset = Vector2(0, 0)
+to_offset = Vector2(0, 0)
+transition = 1
+easing = 2
+ping_pong = true
+phase = 0.0
+additive = false
+aim_at_mouse = false
+
+[sub_resource type="Resource" id="Resource_op5kk"]
+script = ExtResource("21_qucqc")
+part = 0
+from_degrees = -4.0
+to_degrees = 6.0
+from_offset = Vector2(0, 0)
+to_offset = Vector2(0, 0)
+transition = 1
+easing = 2
+ping_pong = true
+phase = 0.0
+additive = true
+aim_at_mouse = false
+
+[sub_resource type="Resource" id="Resource_32gv3"]
+script = ExtResource("20_k8m7u")
+name = &"eat"
+duration = 0.2
+speed = 1.0
+loop = true
+tracks = Array[ExtResource("21_qucqc")]([SubResource("Resource_c8aaj"), SubResource("Resource_op5kk")])
+
+[sub_resource type="Resource" id="Resource_081ml"]
+script = ExtResource("21_qucqc")
+part = 0
+from_degrees = 0.0
+to_degrees = -30.0
+from_offset = Vector2(0, 0)
+to_offset = Vector2(3, 2)
+transition = 1
+easing = 2
+ping_pong = false
+phase = 0.0
+additive = true
+aim_at_mouse = false
+
+[sub_resource type="Resource" id="Resource_q7u3n"]
+script = ExtResource("21_qucqc")
+part = 1
+from_degrees = 0.0
+to_degrees = -40.0
+from_offset = Vector2(0, 0)
+to_offset = Vector2(0, 0)
+transition = 1
+easing = 2
+ping_pong = false
+phase = 0.0
+additive = false
+aim_at_mouse = false
+
+[sub_resource type="Resource" id="Resource_ymct0"]
+script = ExtResource("21_qucqc")
+part = 2
+from_degrees = 0.0
+to_degrees = 25.0
+from_offset = Vector2(0, 0)
+to_offset = Vector2(0, 0)
+transition = 1
+easing = 2
+ping_pong = false
+phase = 0.0
+additive = false
+aim_at_mouse = false
+
+[sub_resource type="Resource" id="Resource_4hm66"]
+script = ExtResource("21_qucqc")
+part = 3
+from_degrees = 0.0
+to_degrees = 25.0
+from_offset = Vector2(0, 0)
+to_offset = Vector2(0, 0)
+transition = 1
+easing = 2
+ping_pong = false
+phase = 0.0
+additive = false
+aim_at_mouse = false
+
+[sub_resource type="Resource" id="Resource_rf2qa"]
+script = ExtResource("20_k8m7u")
+name = &"bow"
+duration = 0.45
+speed = 1.0
+loop = false
+tracks = Array[ExtResource("21_qucqc")]([SubResource("Resource_081ml"), SubResource("Resource_q7u3n"), SubResource("Resource_ymct0"), SubResource("Resource_4hm66")])
+
+[sub_resource type="Resource" id="Resource_ko5ao"]
+script = ExtResource("21_qucqc")
+part = 2
+from_degrees = 0.0
+to_degrees = 0.0
+from_offset = Vector2(0, 0)
+to_offset = Vector2(0, 0)
+transition = 1
+easing = 2
+ping_pong = true
+phase = 0.0
+additive = false
+aim_at_mouse = true
+
+[sub_resource type="Resource" id="Resource_w8280"]
+script = ExtResource("21_qucqc")
+part = 3
+from_degrees = -8.0
+to_degrees = -8.0
+from_offset = Vector2(0, 0)
+to_offset = Vector2(0, 0)
+transition = 1
+easing = 2
+ping_pong = true
+phase = 0.0
+additive = false
+aim_at_mouse = true
+
+[sub_resource type="Resource" id="Resource_0fmm8"]
+script = ExtResource("20_k8m7u")
+name = &"aim"
+duration = 1.0
+speed = 1.0
+loop = true
+tracks = Array[ExtResource("21_qucqc")]([SubResource("Resource_ko5ao"), SubResource("Resource_w8280")])
+
+[node name="Player" type="CharacterBody2D"]
+z_index = 1
+script = ExtResource("1_4flbx")
+_speed = 50.0
+_jump_speed = -160.0
+
+[node name="hitbox" type="CollisionShape2D" parent="."]
+position = Vector2(0, 13)
+shape = SubResource("RectangleShape2D_hqtel")
+
+[node name="camera" type="Camera2D" parent="."]
+zoom = Vector2(2, 2)
+position_smoothing_enabled = true
+
+[node name="player_builder" type="Node2D" parent="." node_paths=PackedStringArray("camera", "cursor", "item_point", "breaking_sprite")]
+script = ExtResource("9_2fvbb")
+terrain_scene = ExtResource("10_ihjo1")
+camera = NodePath("../camera")
+cursor = NodePath("../TitleCursor")
+all_items = Array[ExtResource("9_l1uwf")]([ExtResource("8_jrjdb"), ExtResource("9_kk4ol"), ExtResource("10_4reak"), ExtResource("11_wt23p"), ExtResource("15_n3008"), ExtResource("13_xsw3c"), ExtResource("13_xsw3c"), ExtResource("13_xsw3c"), ExtResource("13_xsw3c"), ExtResource("13_xsw3c"), ExtResource("13_xsw3c"), null, null, null, null, null, null, null, null, null, null, null, null, null])
+starting_items = Array[ExtResource("9_l1uwf")]([ExtResource("8_jrjdb"), ExtResource("9_kk4ol"), ExtResource("10_4reak"), ExtResource("11_wt23p"), ExtResource("15_n3008"), ExtResource("16_wpsxb"), ExtResource("12_qucqc")])
+slot_texture = ExtResource("12_k8m7u")
+selected_texture = ExtResource("13_qucqc")
+inventory_anchor = 0
+menu_scene = ExtResource("13_k8m7u")
+heart_full = ExtResource("15_8ie14")
+heart_half = ExtResource("16_pk8el")
+heart_empty = ExtResource("17_3vgh4")
+heart_size = 8.0
+heart_anchor = 0
+heart_offset = Vector2(0, 0)
+pickup_range = 18.0
+camera_zoom = 1.5
+crack_shake = 0.2
+particle_amount = 21
+item_point = NodePath("../rig/font_arm_point/item_point")
+arm_position_right = Vector2(-2, 4)
+arm_position_left = Vector2(2, 4)
+held_item_size = 7.0
+breaking_sprite = NodePath("../breakingsprite")
+
+[node name="TitleCursor" type="Node2D" parent="."]
+script = ExtResource("12_dk1vr")
+line_width = 0.5
+
+[node name="breakingsprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, 14.5)
+sprite_frames = SubResource("SpriteFrames_h3knh")
+
+[node name="rig" type="Node2D" parent="." node_paths=PackedStringArray("head", "body", "front_arm", "back_arm", "front_leg", "back_leg")]
+script = ExtResource("19_4reak")
+head = NodePath("head")
+body = NodePath("body")
+front_arm = NodePath("font_arm_point")
+back_arm = NodePath("back_arm")
+front_leg = NodePath("front_leg")
+back_leg = NodePath("back_leg")
+animations = Array[ExtResource("20_k8m7u")]([SubResource("Resource_8ie14"), SubResource("Resource_wpsxb"), SubResource("Resource_xj5ck"), SubResource("Resource_fmxba"), SubResource("Resource_1yrng"), SubResource("Resource_36u8p"), SubResource("Resource_x6a6d"), SubResource("Resource_uk2jd"), SubResource("Resource_32gv3"), SubResource("Resource_rf2qa"), SubResource("Resource_0fmm8")])
+
+[node name="head" type="Sprite2D" parent="rig"]
+z_index = 2
+texture = ExtResource("2_4reak")
+flip_h = true
+region_rect = Rect2(0, 0, 72, 15)
+
+[node name="body" type="Sprite2D" parent="rig"]
+z_index = 2
+position = Vector2(0, 10)
+texture = ExtResource("3_wt23p")
+region_rect = Rect2(0, 0, 72, 15)
+
+[node name="back_arm" type="Sprite2D" parent="rig"]
+modulate = Color(0.6, 0.6, 0.6, 1)
+z_index = 1
+position = Vector2(0, 10)
+texture = ExtResource("4_k8m7u")
+region_rect = Rect2(0, 0, 72, 15)
+
+[node name="font_arm_point" type="Node2D" parent="rig"]
+position = Vector2(0, 4)
+
+[node name="front_arm" type="Sprite2D" parent="rig/font_arm_point"]
+z_index = 3
+position = Vector2(0, 6)
+texture = ExtResource("4_k8m7u")
+region_rect = Rect2(0, 0, 72, 15)
+
+[node name="item_point" type="Node2D" parent="rig/font_arm_point"]
+z_index = 2
+position = Vector2(5, 10)
+rotation = 2.0944
+scale = Vector2(-1, 1)
+
+[node name="front_leg" type="Sprite2D" parent="rig"]
+z_index = 2
+position = Vector2(0, 22)
+texture = ExtResource("23_qucqc")
+
+[node name="back_leg" type="Sprite2D" parent="rig"]
+modulate = Color(0.601223, 0.601223, 0.601223, 1)
+z_index = 1
+position = Vector2(0, 22)
+texture = ExtResource("23_qucqc")

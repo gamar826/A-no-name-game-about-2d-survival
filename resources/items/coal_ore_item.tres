@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=9 format=3 uid="uid://c4e4r60p1u2p5"]
+
+[ext_resource type="Texture2D" uid="uid://fjrwitmeasbs" path="res://assets/tilesets/items_atlas.png" id="2_2tnds"]
+[ext_resource type="Script" uid="uid://cfsl8us8lvfxk" path="res://scripts/loot_entry.gd" id="2_oghmf"]
+[ext_resource type="Resource" uid="uid://c7rirrhl4mblh" path="res://resources/items/coal_item.tres" id="3_plv8s"]
+[ext_resource type="Resource" uid="uid://dutcxcu5w57wm" path="res://resources/blocks/coal_ore_block.tres" id="b"]
+[ext_resource type="Script" uid="uid://br08d4r3k21qp" path="res://scripts/item_data.gd" id="s"]
+
+[sub_resource type="Resource" id="Resource_c6yji"]
+script = ExtResource("2_oghmf")
+item = ExtResource("3_plv8s")
+item_file = ""
+chance = 1.0
+count = 1
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oghmf"]
+atlas = ExtResource("2_2tnds")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_plv8s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oghmf")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[resource]
+script = ExtResource("s")
+item_name = "Coal Ore"
+frames = SubResource("SpriteFrames_plv8s")
+animation = &"default"
+max_stack = 64
+block = ExtResource("b")
+place_layer = 0
+tool_type = 0
+tool_tier = 0
+heal_amount = 0
+mining_speed = 1.0
+damage = 1.0
+max_durability = 0
+custom_swing = false
+swing_from_angle = 40.0
+swing_to_angle = 120.0
+swings_per_second = 4.0
+use_angle = 90.0
+use_duration = 0.18
+custom_drops = Array[ExtResource("2_oghmf")]([SubResource("Resource_c6yji")])
+has_gravity = false
+is_explosive = false
+explosion_size = 3
+ignitable = true
+fuse_seconds = 3.0
+dropped_light_strength = 0.0
+dropped_light_radius = 5.0
+held_light_strength = 0.0
+held_light_radius = 8.0

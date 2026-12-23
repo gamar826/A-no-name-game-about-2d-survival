@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="RecipeData" load_steps=6 format=3 uid="uid://fsbtn4r55u8e"]
+
+[ext_resource type="Script" uid="uid://br08d4r3k21qp" path="res://scripts/item_data.gd" id="1_coucm"]
+[ext_resource type="Resource" uid="uid://cc8petd7tao0r" path="res://resources/items/iron_ingot_item.tres" id="2_g6sj6"]
+[ext_resource type="Resource" uid="uid://c6c20n5nanpdg" path="res://resources/items/stick_item.tres" id="3_esnbo"]
+[ext_resource type="Resource" uid="uid://dt0bekajdkipn" path="res://resources/items/iron_axe_item.tres" id="4_10f3f"]
+[ext_resource type="Script" uid="uid://d1gdlup57bu32" path="res://scripts/recipe_data.gd" id="5_ghiww"]
+
+[resource]
+script = ExtResource("5_ghiww")
+ingredients = Array[ExtResource("1_coucm")]([ExtResource("2_g6sj6"), ExtResource("2_g6sj6"), ExtResource("2_g6sj6"), ExtResource("3_esnbo"), null, ExtResource("3_esnbo")])
+width = 2
+shapeless = false
+station = &"crafting_table"
+result = ExtResource("4_10f3f")
+result_count = 1
