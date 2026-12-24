@@ -22,6 +22,11 @@ var _last_jump_time: float = 0.0
 ## Pixels per second when walking up a ledge. Higher = snappier
 @export_range(20.0, 600.0, 5.0) var step_speed: float = 110.0
 var is_stepping: bool = false
+@export_group("Knockback")
+@export var can_be_knocked: bool = true
+@export_range(0.0, 1.0, 0.05) var knock_resistance: float = 0.0
+var speed_multiplier: float = 1.0 # lowered while drawing a bow
+var _knock_x: float = 0.0
 var _step_left: float = 0.0
 @export var crouch_speed: float = 0.4 # multiplier while holding Shift
 var block_size: float = 16.0 # set by player_builder
@@ -67,7 +72,12 @@ func _physics_process(delta: float) -> void:
 			_continue_step(delta)
 			return
 		
+	var walking = velocity.x
+	velocity.x += _knock_x
 	move_and_slide()
+	if _knock_x != 0.0:
+		velocity.x = walking
+		_knock_x = move_toward(_knock_x, 0.0, 500.0 * delta)
 	_update_fall_damage()
 	
 	# Automatically exit fly mode if you touch the ground
@@ -136,6 +146,14 @@ func _end_step() -> void:
 	is_stepping = false
 	_step_left = 0.0
 
+func apply_knockback(push: Vector2) -> void:
+	if not can_be_knocked or invulnerable:
+		return
+	push *= 1.0 - knock_resistance
+	_end_step()
+	_knock_x = push.x
+	velocity.y = push.y
+
 func _check_fly_toggle() -> void:
 	if not can_fly:
 		_last_jump_time = -10.0 # Survival: taps are only jumps
@@ -164,7 +182,7 @@ func _handle_jump() -> void:
 
 func _handle_movement() -> void:
 	var dir: float = Input.get_axis("left", "right")
-	velocity.x = dir * _speed * (crouch_speed if Input.is_key_pressed(KEY_SHIFT) else 1.0)
+	velocity.x = dir * _speed * (crouch_speed if Input.is_key_pressed(KEY_SHIFT) else 1.0) * speed_multiplier
 	
 	if (velocity.x > 1.0 or velocity.x < -1.0) and is_on_floor():
 		_play_legs("run")

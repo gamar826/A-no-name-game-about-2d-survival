@@ -15,6 +15,10 @@ func _ready() -> void:
 	if _sprite.texture != null:
 		_sprite.scale = Vector2.ONE * (6.0 * terrain.unit / _sprite.texture.get_width())
 	add_child(_sprite)
+	if item.can_glow:
+		var glow = preload("res://scripts/glow.gd").new()
+		glow.item = item
+		add_child(glow)
 
 func _physics_process(delta: float) -> void:
 	_age += delta
@@ -35,7 +39,10 @@ func _physics_process(delta: float) -> void:
 			return
 		position = next
 	_travelled += step.length()
-	_sprite.rotation_degrees += item.throw_spin * delta * signf(velocity.x)
+	if item.throw_spin == 0.0:
+		_sprite.rotation = velocity.angle() + deg_to_rad(item.throw_rotation_offset)
+	else:
+		_sprite.rotation_degrees += item.throw_spin * delta * signf(velocity.x)
 
 func _land(at: Vector2) -> void:
 	set_physics_process(false)

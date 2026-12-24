@@ -24,6 +24,15 @@ func _ready() -> void:
 		if item.block == null:
 			sprite.scale *= builder.dropped_tool_scale
 	add_child(sprite)
+	if item.can_glow and item.glow_when_dropped:
+		var glow = preload("res://scripts/glow.gd").new()
+		glow.item = item
+		add_child(glow)
+
+## Thrown by a blast.
+func knock(push: Vector2) -> void:
+	velocity = push
+	pickup_delay = _age + 0.8
 
 func _physics_process(delta: float) -> void:
 	var cell = terrain.local_to_map(position)
@@ -52,6 +61,9 @@ func _physics_process(delta: float) -> void:
 		next.x = position.x
 		velocity.x = 0.0
 	if terrain.is_solid_cell(terrain.local_to_map(next + Vector2(0, 3) * terrain.unit)):
+		next.y = position.y
+		velocity.y = 0.0
+	if velocity.y < 0.0 and terrain.is_solid_cell(terrain.local_to_map(next - Vector2(0, 3) * terrain.unit)):
 		next.y = position.y
 		velocity.y = 0.0
 	position = next

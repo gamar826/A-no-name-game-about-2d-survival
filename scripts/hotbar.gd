@@ -8,6 +8,7 @@ var station: StringName = &""
 var hand_craft_size: int = 2
 
 var terrain: TileMapLayer
+var style: UIStyle = UIStyle.new()
 var slot_texture: Texture2D
 var selected_texture: Texture2D
 var slot_keys: Array[Key] = []
@@ -103,21 +104,31 @@ func draw_stack(canvas: Control, rect: Rect2, item: ItemData, count: int, used: 
 	if item == null:
 		return
 	if item.get_icon() != null:
-		canvas.draw_texture_rect(item.get_icon(), rect.grow(-rect.size.x * 0.2), false)
+		canvas.draw_texture_rect(item.get_icon(), rect.grow(-rect.size.x * style.icon_padding), false)
 	if count > 1:
-		canvas.draw_string(ThemeDB.fallback_font, rect.position + Vector2(4, rect.size.y - 5), str(count), HORIZONTAL_ALIGNMENT_RIGHT, rect.size.x - 9, int(14 * ui_scale))
-	if used > 0:
+		var font: Font = style.font if style.font != null else ThemeDB.fallback_font
+		canvas.draw_string(font, rect.position + Vector2(4, rect.size.y - 5), str(count), HORIZONTAL_ALIGNMENT_RIGHT, rect.size.x - 9, int(style.font_size * ui_scale), style.font_color)
+	if used > 0 and item.max_durability > 0:
 		var left = 1.0 - float(used) / item.max_durability
 		canvas.draw_rect(Rect2(rect.position + Vector2(6, rect.size.y - 8), Vector2((rect.size.x - 12) * left, 3)), Color.RED.lerp(Color.GREEN, left))
 
 func draw_slot(canvas: Control, rect: Rect2, i: int, highlight: bool) -> void:
-	if slot_texture != null:
+	var box: StyleBox = style.slot_style
+	if i == -1 and style.output_slot_style != null:
+		box = style.output_slot_style
+	elif i >= SLOTS + storage_size and style.craft_slot_style != null:
+		box = style.craft_slot_style
+	if box != null:
+		canvas.draw_style_box(box, rect)
+	elif slot_texture != null:
 		canvas.draw_texture_rect(slot_texture, rect, false)
 	else:
 		canvas.draw_rect(rect, Color(0, 0, 0, 0.6))
 		canvas.draw_rect(rect.grow(-1), Color(0.45, 0.45, 0.45), false, 1.0)
 	if highlight:
-		if selected_texture != null:
+		if style.selected_style != null:
+			canvas.draw_style_box(style.selected_style, rect)
+		elif selected_texture != null:
 			canvas.draw_texture_rect(selected_texture, rect, false)
 		else:
 			canvas.draw_rect(rect.grow(-1), Color.WHITE, false, 3.0)

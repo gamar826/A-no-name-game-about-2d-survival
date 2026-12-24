@@ -1,0 +1,93 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=5 format=3 uid="uid://bx7lfsyx6sf6p"]
+
+[ext_resource type="Script" uid="uid://cfsl8us8lvfxk" path="res://scripts/loot_entry.gd" id="1_s428b"]
+[ext_resource type="Texture2D" uid="uid://dk2b0k5i1ghp5" path="res://assets/bow/arrow.png" id="2_mi1e7"]
+[ext_resource type="Script" uid="uid://br08d4r3k21qp" path="res://scripts/item_data.gd" id="2_ndqti"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_stotg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_mi1e7")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[resource]
+script = ExtResource("2_ndqti")
+item_name = "Arrow"
+frames = SubResource("SpriteFrames_stotg")
+animation = &"default"
+max_stack = 64
+place_layer = 0
+tool_type = 0
+tool_tier = 0
+heal_amount = 0
+mining_speed = 1.0
+damage = 1.0
+max_durability = 0
+custom_swing = false
+swing_from_angle = 40.0
+swing_to_angle = 120.0
+swings_per_second = 4.0
+use_angle = 90.0
+use_duration = 0.18
+custom_drops = Array[ExtResource("1_s428b")]([])
+has_gravity = false
+is_explosive = false
+explosion_size = 3
+ignitable = true
+fuse_seconds = 3.0
+dropped_light_strength = 0.0
+dropped_light_radius = 5.0
+swing_animation = &"break"
+use_animation = &""
+place_animation = &"place"
+hold_animation = &""
+triggers = Array[Resource]([])
+is_throwable = true
+throw_button = 0
+throw_speed = 180.0
+throw_distance = 8.0
+throw_gravity = 300.0
+throw_spin = 0.0
+throw_rotation_offset = 45.0
+throw_cooldown = 0.4
+on_land = 2
+consume_on_throw = true
+throw_animation = &"interact"
+held_offset = Vector2(-2, 2)
+held_scale = 0.8
+held_rotation = 0.0
+requires_wall = false
+knock_force = 220.0
+knock_up = 200.0
+destroys_items = false
+can_be_knocked = true
+is_bow = false
+bow_button = 1
+consume_ammo = true
+bow_animation = &"default"
+draw_time = 0.8
+min_draw = 0.2
+arrow_speed_min = 120.0
+arrow_speed_max = 380.0
+arrows_per_shot = 1
+spread_degrees = 0.0
+bow_cooldown = 0.25
+draw_walk_speed = 0.5
+bow_hold_animation = &"aim"
+can_glow = false
+glow_color = Color(1, 0.8, 0.4, 1)
+glow_radius = 24.0
+glow_intensity = 0.6
+glow_softness = 2.0
+glow_pulse_speed = 2.0
+glow_pulse_amount = 0.15
+glow_when_held = true
+glow_when_dropped = true
+held_light_strength = 0.0
+held_light_radius = 8.0
+metadata/_custom_type_script = "uid://br08d4r3k21qp"

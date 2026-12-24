@@ -144,22 +144,33 @@ func _layout() -> Dictionary:
 	var origin: Vector2 = hotbar.place(size, inventory_anchor, inventory_offset)
 	var slot = Vector2(px, px)
 	for i in n * n:
-		rects[first_craft + i] = Rect2(origin + Vector2(i % n + 2, floori(i / float(n))) * step, slot)
-	rects[-1] = Rect2(origin + Vector2(n + 3, (n - 1) * 0.5) * step, slot)
+		rects[first_craft + i] = Rect2(origin + (Vector2(i % n + 2, floori(i / float(n))) + hotbar.style.craft_offset) * step, slot)
+	rects[-1] = Rect2(origin + (Vector2(n + 3, (n - 1) * 0.5) + hotbar.style.output_offset) * step, slot)
 	for i in hotbar.storage_size:
-		rects[hotbar.SLOTS + i] = Rect2(origin + Vector2(i % columns, n + 0.25 + floori(i / float(columns))) * step, slot)
+		rects[hotbar.SLOTS + i] = Rect2(origin + (Vector2(i % columns, n + 0.25 + floori(i / float(columns))) + hotbar.style.storage_offset) * step, slot)
 	for i in hotbar.SLOTS:
-		rects[i] = Rect2(origin + Vector2(i, n + rows + 0.5) * step, slot)
-	return {"rects": rects, "panel": Rect2(origin, size).grow(10)}
+		rects[i] = Rect2(origin + (Vector2(i, n + rows + 0.5) + hotbar.style.hotbar_offset) * step, slot)
+	var panel = Rect2(origin, size).grow(hotbar.style.panel_padding)
+	var wanted: Vector2 = panel.size.max(hotbar.style.panel_min_size)
+	panel = Rect2(panel.get_center() - wanted * 0.5, wanted)
+	return {"rects": rects, "panel": panel}
 
 func _draw_inventory() -> void:
 	var layout = _layout()
+	var look: UIStyle = hotbar.style
+	if look.background_dim.a > 0.0:
+		_view.draw_rect(Rect2(Vector2.ZERO, _view.size), look.background_dim)
 	if _custom != null:
 		pass # your scene provides the background and slot art
+	elif look.panel_style != null:
+		_view.draw_style_box(look.panel_style, layout.panel)
 	elif panel_texture != null:
 		_view.draw_texture_rect(panel_texture, layout.panel, false)
 	else:
 		_view.draw_rect(layout.panel, Color(0.12, 0.12, 0.12, 0.92))
+	if look.title != "" and _custom == null:
+		var font: Font = look.font if look.font != null else ThemeDB.fallback_font
+		_view.draw_string(font, layout.panel.position + look.title_offset, look.title, HORIZONTAL_ALIGNMENT_LEFT, -1, look.title_size, look.title_color)
 	for i: int in layout.rects:
 		if _custom == null:
 			hotbar.draw_slot(_view, layout.rects[i], i, i == hotbar.selected)

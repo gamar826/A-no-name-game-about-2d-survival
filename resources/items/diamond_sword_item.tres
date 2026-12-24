@@ -1,8 +1,60 @@
-[gd_resource type="Resource" script_class="ItemData" load_steps=6 format=3 uid="uid://ca4jpcwf8cg0r"]
+[gd_resource type="Resource" script_class="ItemData" load_steps=18 format=3 uid="uid://ca4jpcwf8cg0r"]
 
 [ext_resource type="Script" uid="uid://cfsl8us8lvfxk" path="res://scripts/loot_entry.gd" id="1_7tlj8"]
+[ext_resource type="Texture2D" uid="uid://btgej847wiyeh" path="res://assets/breaking/destroy_stage_0.png" id="2_5fn53"]
+[ext_resource type="Texture2D" uid="uid://bvkkgkih71vof" path="res://assets/breaking/destroy_stage_1.png" id="3_t4pqx"]
+[ext_resource type="Texture2D" uid="uid://boo1yj8nxrqsy" path="res://assets/breaking/destroy_stage_2.png" id="4_xn47b"]
+[ext_resource type="Texture2D" uid="uid://b3w30ksek18du" path="res://assets/breaking/destroy_stage_3.png" id="5_gyr32"]
+[ext_resource type="Texture2D" uid="uid://8u5nxs2606rm" path="res://assets/breaking/destroy_stage_4.png" id="6_465bk"]
+[ext_resource type="Texture2D" uid="uid://bg3nitmbw6kc" path="res://assets/breaking/destroy_stage_5.png" id="7_l2odc"]
+[ext_resource type="Texture2D" uid="uid://cr0hndwobeeuu" path="res://assets/breaking/destroy_stage_6.png" id="8_rwlra"]
+[ext_resource type="Texture2D" uid="uid://bou1ook35e6h4" path="res://assets/breaking/destroy_stage_7.png" id="9_4t0jf"]
+[ext_resource type="Texture2D" uid="uid://b6wglm2d2h1md" path="res://assets/breaking/destroy_stage_8.png" id="10_agcuc"]
+[ext_resource type="Texture2D" uid="uid://c02viwtph65du" path="res://assets/breaking/destroy_stage_9.png" id="11_86s7l"]
 [ext_resource type="Script" uid="uid://br08d4r3k21qp" path="res://scripts/item_data.gd" id="s"]
 [ext_resource type="Texture2D" uid="uid://fjrwitmeasbs" path="res://assets/tilesets/items_atlas.png" id="t"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eoh4w"]
+atlas = ExtResource("2_5fn53")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_k03ur"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eoh4w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_t4pqx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_xn47b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_gyr32")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_465bk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_l2odc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_rwlra")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_4t0jf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_agcuc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_86s7l")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7tlj8"]
 atlas = ExtResource("t")
@@ -26,7 +78,7 @@ frames = SubResource("SpriteFrames_ytsis")
 animation = &"default"
 max_stack = 1
 place_layer = 0
-tool_type = 4
+tool_type = 0
 tool_tier = 4
 heal_amount = 0
 mining_speed = 6.0
@@ -46,7 +98,7 @@ ignitable = true
 fuse_seconds = 3.0
 dropped_light_strength = 1.0
 dropped_light_radius = 5.0
-swing_animation = &"break"
+swing_animation = &"swing_sword"
 use_animation = &""
 place_animation = &"place"
 hold_animation = &""
@@ -57,9 +109,41 @@ throw_speed = 180.0
 throw_distance = 8.0
 throw_gravity = 300.0
 throw_spin = 720.0
+throw_rotation_offset = 45.0
 throw_cooldown = 0.4
 on_land = 0
 consume_on_throw = true
 throw_animation = &"interact"
+held_offset = Vector2(0, 0)
+held_scale = 1.0
+held_rotation = 0.0
+requires_wall = false
+knock_force = 220.0
+knock_up = 200.0
+destroys_items = false
+can_be_knocked = true
+is_bow = false
+bow_button = 1
+consume_ammo = true
+bow_frames = SubResource("SpriteFrames_k03ur")
+bow_animation = &"default"
+draw_time = 0.8
+min_draw = 0.2
+arrow_speed_min = 120.0
+arrow_speed_max = 380.0
+arrows_per_shot = 1
+spread_degrees = 0.0
+bow_cooldown = 0.25
+draw_walk_speed = 0.5
+bow_hold_animation = &"aim"
+can_glow = false
+glow_color = Color(1, 0.8, 0.4, 1)
+glow_radius = 24.0
+glow_intensity = 0.6
+glow_softness = 2.0
+glow_pulse_speed = 2.0
+glow_pulse_amount = 0.15
+glow_when_held = true
+glow_when_dropped = true
 held_light_strength = 0.0
 held_light_radius = 8.0

@@ -1,0 +1,124 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=10 format=3 uid="uid://dsbdxsolsddfr"]
+
+[ext_resource type="Script" uid="uid://cfsl8us8lvfxk" path="res://scripts/loot_entry.gd" id="1_5fbe2"]
+[ext_resource type="Resource" uid="uid://bx7lfsyx6sf6p" path="res://resources/items/arrow_item.tres" id="1_vud3x"]
+[ext_resource type="Script" uid="uid://br08d4r3k21qp" path="res://scripts/item_data.gd" id="2_23dpi"]
+[ext_resource type="Texture2D" uid="uid://flsy84d0mbaf" path="res://assets/bow/bow.png" id="2_gfyxu"]
+[ext_resource type="Texture2D" uid="uid://cimcjjmo5f3qx" path="res://assets/bow/bow_pulling_0.png" id="2_wmmgw"]
+[ext_resource type="Texture2D" uid="uid://b03k4loyr50q6" path="res://assets/bow/bow_pulling_1.png" id="3_hlfym"]
+[ext_resource type="Texture2D" uid="uid://llypyimc77j2" path="res://assets/bow/bow_pulling_2.png" id="4_xdlvp"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cnsw7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_gfyxu")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_wmmgw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_hlfym")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_xdlvp")
+}],
+"loop": true,
+"name": &"release",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8058f"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_gfyxu")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[resource]
+script = ExtResource("2_23dpi")
+item_name = "Bow"
+frames = SubResource("SpriteFrames_8058f")
+animation = &"default"
+max_stack = 1
+place_layer = 0
+tool_type = 0
+tool_tier = 0
+heal_amount = 0
+mining_speed = 1.0
+damage = 1.0
+max_durability = 0
+custom_swing = false
+swing_from_angle = 40.0
+swing_to_angle = 120.0
+swings_per_second = 4.0
+use_angle = 90.0
+use_duration = 0.18
+custom_drops = Array[ExtResource("1_5fbe2")]([])
+has_gravity = false
+is_explosive = false
+explosion_size = 3
+ignitable = true
+fuse_seconds = 3.0
+dropped_light_strength = 0.0
+dropped_light_radius = 5.0
+swing_animation = &"bow_shot"
+use_animation = &""
+place_animation = &"place"
+hold_animation = &"bowing"
+triggers = Array[Resource]([])
+is_throwable = false
+throw_button = 0
+throw_speed = 180.0
+throw_distance = 8.0
+throw_gravity = 300.0
+throw_spin = 720.0
+throw_rotation_offset = 45.0
+throw_cooldown = 0.4
+on_land = 0
+consume_on_throw = true
+throw_animation = &"interact"
+held_offset = Vector2(-2, 3.5)
+held_scale = 1.0
+held_rotation = -17.0
+requires_wall = false
+knock_force = 220.0
+knock_up = 200.0
+destroys_items = false
+can_be_knocked = true
+is_bow = true
+bow_button = 0
+ammo_item = ExtResource("1_vud3x")
+consume_ammo = true
+bow_frames = SubResource("SpriteFrames_cnsw7")
+bow_animation = &"release"
+draw_time = 0.8
+min_draw = 0.2
+arrow_speed_min = 1.0
+arrow_speed_max = 450.0
+arrows_per_shot = 5
+spread_degrees = 20.0
+bow_cooldown = 0.25
+draw_walk_speed = 0.4
+bow_hold_animation = &"bow_shot"
+can_glow = false
+glow_color = Color(1, 0.8, 0.4, 1)
+glow_radius = 24.0
+glow_intensity = 0.6
+glow_softness = 2.0
+glow_pulse_speed = 2.0
+glow_pulse_amount = 0.15
+glow_when_held = true
+glow_when_dropped = true
+held_light_strength = 0.0
+held_light_radius = 8.0
+metadata/_custom_type_script = "uid://br08d4r3k21qp"

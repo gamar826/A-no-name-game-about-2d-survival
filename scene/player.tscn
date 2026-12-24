@@ -1,4 +1,4 @@
-[gd_scene load_steps=81 format=3 uid="uid://clbdoouuv3dis"]
+[gd_scene load_steps=90 format=3 uid="uid://clbdoouuv3dis"]
 
 [ext_resource type="Script" uid="uid://1nujgbtpscpc" path="res://scripts/player.gd" id="1_4flbx"]
 [ext_resource type="Texture2D" uid="uid://rh5ijo34a701" path="res://assets/player/head.png" id="2_4reak"]
@@ -15,8 +15,10 @@
 [ext_resource type="Texture2D" uid="uid://bdsuryg3sbqtg" path="res://assets/slot.png" id="12_k8m7u"]
 [ext_resource type="Resource" uid="uid://byepq6cekgsua" path="res://resources/items/tnt_side_item.tres" id="12_qucqc"]
 [ext_resource type="PackedScene" uid="uid://cd06kqw26ljb8" path="res://scene/pause_menu.tscn" id="13_k8m7u"]
+[ext_resource type="Resource" uid="uid://dsbdxsolsddfr" path="res://resources/items/bow_item.tres" id="13_l1uwf"]
 [ext_resource type="Texture2D" uid="uid://ckd3o5lr3djd" path="res://assets/slot_selected.png" id="13_qucqc"]
 [ext_resource type="Resource" uid="uid://dt0bekajdkipn" path="res://resources/items/iron_axe_item.tres" id="13_xsw3c"]
+[ext_resource type="Resource" uid="uid://bx7lfsyx6sf6p" path="res://resources/items/arrow_item.tres" id="14_l1uwf"]
 [ext_resource type="Texture2D" uid="uid://b7vhm1v0b83l8" path="res://assets/full_heart.png" id="15_8ie14"]
 [ext_resource type="Resource" uid="uid://ca4jpcwf8cg0r" path="res://resources/items/diamond_sword_item.tres" id="15_n3008"]
 [ext_resource type="Texture2D" uid="uid://d1w3fo3ol5euq" path="res://assets/half_heart.png" id="16_pk8el"]
@@ -28,7 +30,7 @@
 [ext_resource type="Texture2D" uid="uid://clxlxwn0pmx6h" path="res://assets/player/leg.png" id="23_qucqc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hqtel"]
-size = Vector2(6, 30)
+size = Vector2(4, 30)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_k8m7u"]
 load_path = "res://.godot/imported/destroy_stage_0.png-748ce5d0ed9b521529049c9ea70458a0.ctex"
@@ -427,7 +429,7 @@ to_degrees = 35.0
 from_offset = Vector2(0, 0)
 to_offset = Vector2(0, 0)
 transition = 1
-easing = 2
+easing = 0
 ping_pong = true
 phase = 0.0
 additive = false
@@ -621,6 +623,93 @@ speed = 1.0
 loop = true
 tracks = Array[ExtResource("21_qucqc")]([SubResource("Resource_ko5ao"), SubResource("Resource_w8280")])
 
+[sub_resource type="Resource" id="Resource_5nkdk"]
+script = ExtResource("21_qucqc")
+part = 2
+from_degrees = 0.0
+to_degrees = 0.0
+from_offset = Vector2(0, 0)
+to_offset = Vector2(0, 0)
+transition = 1
+easing = 2
+ping_pong = true
+phase = 0.0
+additive = false
+aim_at_mouse = true
+metadata/_custom_type_script = "uid://uw5y78gncrku"
+
+[sub_resource type="Resource" id="Resource_0a317"]
+script = ExtResource("20_k8m7u")
+name = &"bowing"
+duration = 0.5
+speed = 1.0
+loop = true
+tracks = Array[ExtResource("21_qucqc")]([SubResource("Resource_5nkdk")])
+metadata/_custom_type_script = "uid://ckeyeydpe7wo1"
+
+[sub_resource type="Resource" id="Resource_ofccr"]
+script = ExtResource("21_qucqc")
+part = 3
+from_degrees = 0.0
+to_degrees = 0.0
+from_offset = Vector2(0, 0)
+to_offset = Vector2(0, 0)
+transition = 4
+easing = 0
+ping_pong = false
+phase = 1.0
+additive = false
+aim_at_mouse = true
+metadata/_custom_type_script = "uid://uw5y78gncrku"
+
+[sub_resource type="Resource" id="Resource_ec2ns"]
+script = ExtResource("21_qucqc")
+part = 2
+from_degrees = 0.0
+to_degrees = 0.0
+from_offset = Vector2(0, 0)
+to_offset = Vector2(0, 0)
+transition = 1
+easing = 2
+ping_pong = true
+phase = 0.0
+additive = false
+aim_at_mouse = true
+metadata/_custom_type_script = "uid://uw5y78gncrku"
+
+[sub_resource type="Resource" id="Resource_ytl04"]
+script = ExtResource("20_k8m7u")
+name = &"bow_shot"
+duration = 0.5
+speed = 1.0
+loop = true
+tracks = Array[ExtResource("21_qucqc")]([SubResource("Resource_ofccr"), SubResource("Resource_ec2ns")])
+metadata/_custom_type_script = "uid://ckeyeydpe7wo1"
+
+[sub_resource type="Resource" id="Resource_3mmt4"]
+script = ExtResource("21_qucqc")
+part = 2
+from_degrees = 160.0
+to_degrees = -10.0
+from_offset = Vector2(0, 0)
+to_offset = Vector2(0, 0)
+transition = 7
+easing = 2
+ping_pong = false
+phase = 0.0
+additive = true
+aim_at_mouse = false
+metadata/_custom_type_script = "uid://uw5y78gncrku"
+
+[sub_resource type="Resource" id="Resource_8pv5j"]
+script = ExtResource("20_k8m7u")
+name = &"swing_sword"
+duration = 0.5
+speed = 1.0
+loop = true
+tracks = Array[ExtResource("21_qucqc")]([SubResource("Resource_3mmt4")])
+metadata/_custom_type_script = "uid://ckeyeydpe7wo1"
+
 [node name="Player" type="CharacterBody2D"]
 z_index = 1
 script = ExtResource("1_4flbx")
@@ -641,7 +730,7 @@ terrain_scene = ExtResource("10_ihjo1")
 camera = NodePath("../camera")
 cursor = NodePath("../TitleCursor")
 all_items = Array[ExtResource("9_l1uwf")]([ExtResource("8_jrjdb"), ExtResource("9_kk4ol"), ExtResource("10_4reak"), ExtResource("11_wt23p"), ExtResource("15_n3008"), ExtResource("13_xsw3c"), ExtResource("13_xsw3c"), ExtResource("13_xsw3c"), ExtResource("13_xsw3c"), ExtResource("13_xsw3c"), ExtResource("13_xsw3c"), null, null, null, null, null, null, null, null, null, null, null, null, null])
-starting_items = Array[ExtResource("9_l1uwf")]([ExtResource("8_jrjdb"), ExtResource("9_kk4ol"), ExtResource("10_4reak"), ExtResource("11_wt23p"), ExtResource("15_n3008"), ExtResource("16_wpsxb"), ExtResource("12_qucqc")])
+starting_items = Array[ExtResource("9_l1uwf")]([ExtResource("8_jrjdb"), ExtResource("9_kk4ol"), ExtResource("10_4reak"), ExtResource("11_wt23p"), ExtResource("15_n3008"), ExtResource("16_wpsxb"), ExtResource("12_qucqc"), ExtResource("13_l1uwf"), ExtResource("14_l1uwf")])
 slot_texture = ExtResource("12_k8m7u")
 selected_texture = ExtResource("13_qucqc")
 inventory_anchor = 0
@@ -653,9 +742,8 @@ heart_size = 8.0
 heart_anchor = 0
 heart_offset = Vector2(0, 0)
 pickup_range = 18.0
-camera_zoom = 1.5
+camera_zoom = 4.0
 crack_shake = 0.2
-particle_amount = 21
 item_point = NodePath("../rig/font_arm_point/item_point")
 arm_position_right = Vector2(-2, 4)
 arm_position_left = Vector2(2, 4)
@@ -678,7 +766,7 @@ front_arm = NodePath("font_arm_point")
 back_arm = NodePath("back_arm")
 front_leg = NodePath("front_leg")
 back_leg = NodePath("back_leg")
-animations = Array[ExtResource("20_k8m7u")]([SubResource("Resource_8ie14"), SubResource("Resource_wpsxb"), SubResource("Resource_xj5ck"), SubResource("Resource_fmxba"), SubResource("Resource_1yrng"), SubResource("Resource_36u8p"), SubResource("Resource_x6a6d"), SubResource("Resource_uk2jd"), SubResource("Resource_32gv3"), SubResource("Resource_rf2qa"), SubResource("Resource_0fmm8")])
+animations = Array[ExtResource("20_k8m7u")]([SubResource("Resource_8ie14"), SubResource("Resource_wpsxb"), SubResource("Resource_xj5ck"), SubResource("Resource_fmxba"), SubResource("Resource_1yrng"), SubResource("Resource_36u8p"), SubResource("Resource_x6a6d"), SubResource("Resource_uk2jd"), SubResource("Resource_32gv3"), SubResource("Resource_rf2qa"), SubResource("Resource_0fmm8"), SubResource("Resource_0a317"), SubResource("Resource_ytl04"), SubResource("Resource_8pv5j")])
 
 [node name="head" type="Sprite2D" parent="rig"]
 z_index = 2

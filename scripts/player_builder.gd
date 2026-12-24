@@ -65,6 +65,9 @@ var _folder_items: Array = []
 ## 3 = a 16 px block is 48 screen pixels. 0 = keep the Camera2D's own zoom
 @export_range(0.0, 12.0, 0.5) var camera_zoom: float = 3.0
 
+@export_group("UI Style")
+@export var ui_style: UIStyle
+
 @export_group("Crack Overlay")
 @export var crack_tint: Color = Color.WHITE
 @export var crack_offset: Vector2 = Vector2.ZERO
@@ -166,6 +169,13 @@ var _trigger_ready: Dictionary = {} # trigger -> time it may fire again
 var _hit_cell = Vector2i(999999, 0)
 var _hit_timer: float = 0.0
 var _throw_timer: float = 0.0
+var bow_charge: float = 0.0
+var _bow_timer: float = 0.0
+var _glow_item: ItemData
+var _glow: Node2D
+var _fx: Node2D
+var _known_cache: Array = []
+var _item_cache: Dictionary = {}
 var _default_crack: SpriteFrames
 var health_bar: CanvasLayer
 var _behaviors: Dictionary = {} # Resource -> ItemBehavior
@@ -203,6 +213,9 @@ func _ready() -> void:
 	_folder_items = _load_folder(items_folder)
 	if terrain != null:
 		terrain.set("player", get_parent())
+		_fx = preload("res://scripts/fx_pool.gd").new()
+		_fx.unit = terrain.unit
+		terrain.add_child(_fx)
 		if terrain.has_signal("block_destroyed"):
 			terrain.connect("block_destroyed", _on_block_destroyed)
 		else:
@@ -270,6 +283,7 @@ func _move_player_to_spawn() -> void:
 func _setup_hotbar() -> void:
 	hotbar = HotbarScript.new()
 	hotbar.terrain = terrain
+	hotbar.style = ui_style if ui_style != null else UIStyle.new()
 	hotbar.slot_texture = slot_texture
 	hotbar.selected_texture = selected_texture
 	hotbar.slot_keys = slot_keys
@@ -318,7 +332,15 @@ func _setup_hotbar() -> void:
 
 
 func _item_for_block(block: BlockData) -> ItemData:
-	for item: ItemData in _known_items():
+	if not _item_cache.has(block):
+		_item_cache[block] = _find_item_for_block(block)
+	return _item_cache[block]
+
+
+func _find_item_for_block(block: BlockData) -> ItemData:
+	if _known_cache.is_empty():
+		_known_cache = _known_items()
+	for item: ItemData in _known_cache:
 		if item == null or item.block == null or item.block.atlas_coords != block.atlas_coords:
 			continue
 		if item.block.source_id == block.source_id or item.block.source_id < 0 or block.source_id < 0:
@@ -402,41 +424,20 @@ func _roll(entries: Array, own: ItemData, at: Vector2) -> void:
 
 
 func _chip_texture(block: BlockData) -> Texture2D:
-	var icon: AtlasTexture = terrain.call("get_block_icon", block)
-	if icon == null:
-		return null
-	var piece = AtlasTexture.new()
-	piece.atlas = icon.atlas
-	piece.region = Rect2(icon.region.position + icon.region.size * 0.25, icon.region.size * 0.125)
-	return piece
+	return terrain.call("get_block_icon", block)
 
 
 ## Every effect goes through here. With no settings a default burst is used.
 func spawn_fx(settings: ParticleSettings, at: Vector2, texture: Texture2D = null) -> void:
 	if settings == null:
 		settings = ParticleSettings.new()
-	var node: Node2D = null
-	if settings.scene != null:
-		node = settings.scene.instantiate() as Node2D
+	if settings.scene == null:
+		if _fx != null:
+			_fx.emit(settings, at, texture)
+		return
+	var node = settings.scene.instantiate() as Node2D
 	if node == null:
-		var p = CPUParticles2D.new()
-		p.texture = settings.texture if settings.texture != null else texture
-		p.color_ramp = settings.colors
-		p.amount = settings.amount
-		p.lifetime = settings.lifetime
-		p.explosiveness = 1.0
-		p.emission_shape = CPUParticles2D.EMISSION_SHAPE_SPHERE
-		p.emission_sphere_radius = settings.area
-		p.spread = settings.spread
-		p.initial_velocity_min = settings.speed_min
-		p.initial_velocity_max = settings.speed_max
-		p.gravity = settings.gravity
-		var texel = 1.0
-		if p.texture is AtlasTexture and settings.texture == null:
-			texel = 2.0 / maxf(p.texture.region.size.x, 1.0) # chips about 2 px wide
-		p.scale_amount_min = settings.size_min * texel
-		p.scale_amount_max = settings.size_max * texel
-		node = p
+		return
 	node.position = at
 	node.scale = Vector2.ONE * terrain.unit
 	node.z_index = 3
@@ -463,13 +464,7 @@ func _on_block_destroyed(cell: Vector2i, block: BlockData) -> void:
 
 func spawn_item_fx(item: ItemData, at: Vector2) -> void:
 	var settings: ParticleSettings = item.destroy_fx if item.destroy_fx != null else default_destroy_fx
-	var piece: Texture2D = null
-	var icon = item.get_icon() as AtlasTexture
-	if icon != null:
-		piece = AtlasTexture.new()
-		piece.atlas = icon.atlas
-		piece.region = Rect2(icon.region.position + icon.region.size * 0.375, icon.region.size * 0.25)
-	spawn_fx(settings, at, piece)
+	spawn_fx(settings, at, item.get_icon())
 
 
 func _play_sound(stream: AudioStream, at: Vector2) -> void:
@@ -509,6 +504,64 @@ func _explosion_effects(item: ItemData, at: Vector2) -> void:
 
 
 ## True while the held throwable is using its mouse button.
+## True while the held bow is using its mouse button. Releasing shoots.
+func _update_bow(delta: float) -> bool:
+	_bow_timer -= delta
+	var item: ItemData = hotbar.get_item()
+	var player = get_parent()
+	if item == null or not item.is_bow:
+		bow_charge = 0.0
+		player.set("speed_multiplier", 1.0)
+		return false
+	var button = MOUSE_BUTTON_LEFT if item.bow_button == 0 else MOUSE_BUTTON_RIGHT
+	var held_down = Input.is_mouse_button_pressed(button)
+	var slot = _find_ammo(item)
+	if held_down and _bow_timer <= 0.0 and (slot >= 0 or is_creative_mode):
+		bow_charge = minf(bow_charge + delta / item.draw_time, 1.0)
+		player.set("speed_multiplier", item.draw_walk_speed)
+		return true
+	if bow_charge > 0.0:
+		if not held_down and bow_charge >= item.min_draw:
+			_shoot(item, slot)
+		bow_charge = 0.0
+		player.set("speed_multiplier", 1.0)
+	return held_down
+
+
+func _find_ammo(bow: ItemData) -> int:
+	if bow.ammo_item == null:
+		return -1
+	if not bow.ammo_item.is_throwable:
+		push_warning("Ammo %s needs Is Throwable turned on" % bow.ammo_item.item_name)
+		return -1
+	for i in 9 + hotbar.storage_size:
+		if hotbar.items[i] == bow.ammo_item:
+			return i
+	return -1
+
+
+func _shoot(bow: ItemData, slot: int) -> void:
+	if bow.ammo_item == null or not bow.ammo_item.is_throwable:
+		return
+	var aim: Vector2 = (terrain.get_local_mouse_position() - terrain.to_local(global_position)).normalized()
+	var speed = lerpf(bow.arrow_speed_min, bow.arrow_speed_max, bow_charge) * terrain.unit
+	for n in bow.arrows_per_shot:
+		var arrow: Node2D = preload("res://scripts/thrown_item.gd").new()
+		arrow.item = bow.ammo_item
+		arrow.builder = self
+		arrow.terrain = terrain
+		arrow.position = terrain.to_local(global_position)
+		var turn = deg_to_rad((n - (bow.arrows_per_shot - 1) * 0.5) * bow.spread_degrees)
+		arrow.velocity = aim.rotated(turn) * speed
+		terrain.add_child(arrow)
+	_bow_timer = bow.bow_cooldown
+	_play_sound(bow.shot_sound, terrain.to_local(global_position))
+	if bow.consume_ammo and not is_creative_mode and slot >= 0:
+		hotbar.set_slot(slot, hotbar.items[slot], hotbar.counts[slot] - 1, hotbar.wear[slot])
+	if not is_creative_mode:
+		hotbar.wear_selected()
+
+
 func _update_throw(delta: float) -> bool:
 	_throw_timer -= delta
 	var item: ItemData = hotbar.get_item()
@@ -648,10 +701,17 @@ func _ignite_cell(cell: Vector2i, item: ItemData, fuse: float) -> void:
 func explode(source: Node2D) -> void:
 	var item: ItemData = source.item
 	_explosion_effects(item, source.position)
+	var reach = (item.explosion_size + 2) * 8.0 * terrain.unit
 	for drop in get_tree().get_nodes_in_group("item_drop"):
-		if drop.position.distance_to(source.position) <= item.explosion_size * 8.0 * terrain.unit:
+		var away: Vector2 = drop.position - source.position
+		if away.length() > reach:
+			continue
+		if item.destroys_items:
 			spawn_item_fx(drop.item, drop.position)
 			drop.queue_free()
+		elif drop.item.can_be_knocked:
+			var strength = 1.0 - away.length() / reach
+			drop.knock((away.normalized() * item.knock_force + Vector2(0, -item.knock_up)) * strength * terrain.unit)
 	var radius = item.explosion_size
 	var center = terrain.local_to_map(source.position)
 	for dx in range(-radius, radius + 1):
@@ -677,6 +737,11 @@ func explode(source: Node2D) -> void:
 	var distance: float = terrain.to_local(player.global_position).distance_to(source.position) / (8.0 * terrain.unit)
 	if distance < radius + 1.0:
 		player.call("damage", ceili(explosion_damage * (1.0 - distance / (radius + 1.0))))
+	if distance < radius + 2.0:
+		var away: Vector2 = terrain.to_local(player.global_position) - source.position
+		var strength = 1.0 - distance / (radius + 2.0)
+		var side = signf(away.x) if absf(away.x) > 1.0 else 1.0
+		player.call("apply_knockback", Vector2(side * item.knock_force, -item.knock_up) * strength)
 
 
 ## Respawn with full health. Items are kept.
@@ -740,6 +805,8 @@ func _update_hand(delta: float) -> void:
 		item_point.position = base + (item_position_right if facing > 0.0 else item_position_left)
 	elif arm_point != null:
 		_held.position = item_position_right if facing > 0.0 else item_position_left
+	if rig == null and item_point != null:
+		_held.position = Vector2.ZERO
 
 	_held.visible = item != null and item.frames != null and item.frames.has_animation(item.animation)
 	if _held.visible:
@@ -751,6 +818,29 @@ func _update_hand(delta: float) -> void:
 		if rig == null:
 			_held.rotation_degrees = item_rotation_right if facing > 0.0 else item_rotation_left
 			_held.flip_h = facing < 0.0
+		# per item position, size and rotation
+		var mirror = 1.0 if rig != null else facing
+		_held.position += Vector2(item.held_offset.x * mirror, item.held_offset.y)
+		_held.scale *= item.held_scale
+		_held.rotation_degrees += item.held_rotation * mirror
+		if item.is_bow and item.bow_frames != null and item.bow_frames.has_animation(item.bow_animation):
+			if bow_charge > 0.0:
+				_held.sprite_frames = item.bow_frames
+				_held.animation = item.bow_animation
+				_held.stop()
+				_held.frame = int(bow_charge * (item.bow_frames.get_frame_count(item.bow_animation) - 1))
+			elif _held.sprite_frames == item.frames:
+				_held.frame = 0
+	var glowing = item if item != null and item.can_glow and item.glow_when_held else null
+	if glowing != _glow_item:
+		_glow_item = glowing
+		if _glow != null:
+			_glow.queue_free()
+			_glow = null
+		if glowing != null:
+			_glow = preload("res://scripts/glow.gd").new()
+			_glow.item = glowing
+			_held.add_child(_glow)
 
 	if arm_point == null:
 		return
@@ -821,7 +911,7 @@ func _process(delta: float) -> void:
 	if _wait_release:
 		_reset_mining()
 		return
-	if _update_throw(delta):
+	if _update_bow(delta) or _update_throw(delta):
 		_reset_mining()
 		return
 
@@ -1038,6 +1128,9 @@ func _try_place_sequential(cell: Vector2i, cell_center: Vector2) -> bool:
 		var below: BlockData = terrain.call("get_drop_block", cell + Vector2i.DOWN)
 		if not terrain.call("has_second_layer_cell", cell + Vector2i.DOWN) or below == null or not below.is_soil:
 			return false
+
+	if item.requires_wall and not terrain.call("has_first_layer_cell", cell):
+		return false
 
 	var allow_air: bool = creative_allow_place_in_air if is_creative_mode else allow_place_in_air
 	if not allow_air and not terrain.call("has_adjacent_support", cell):

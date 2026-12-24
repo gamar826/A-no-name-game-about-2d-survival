@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="BlockData" load_steps=3 format=3 uid="uid://o52dmd38pq5h"]
+[gd_resource type="Resource" script_class="BlockData" load_steps=4 format=3 uid="uid://o52dmd38pq5h"]
 
 [ext_resource type="Script" uid="uid://cfsl8us8lvfxk" path="res://scripts/loot_entry.gd" id="1_ghilb"]
+[ext_resource type="PackedScene" uid="uid://ck44c8ebwa0qn" path="res://scene/block_destroy_particle.tscn" id="2_dgxa2"]
 [ext_resource type="Script" uid="uid://diibjl8msrtvl" path="res://scripts/block_data.gd" id="s"]
 
 [resource]
@@ -22,6 +23,9 @@ is_plant = false
 bend_strength = 4.0
 bend_radius = 10.0
 fall_when_ignited = false
+triggers = Array[Resource]([])
+interact_animation = &"interact"
+crack_tint = Color(1, 1, 1, 1)
 required_tier = 0
 drop_self = true
 drop_item_file = ""
@@ -31,6 +35,7 @@ interactable = false
 interact_range = 4.0
 crafting_grid = 0
 station = &""
+interact_menu = ExtResource("2_dgxa2")
 min_depth = 10
 max_depth = 999
 spawn_threshold = 0.6

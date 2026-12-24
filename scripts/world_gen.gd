@@ -157,6 +157,14 @@ var cached_ores: Array[Dictionary] = []
 @export_range(0.0, 1.0, 0.01) var tall_grass_density: float = 0.08
 var _plant_materials: Array[ShaderMaterial] = []
 @export var biome_frequency: float = 0.004
+@export_group("Wind")
+@export_range(0.0, 4.0, 0.05) var wind_strength: float = 1.0
+@export_range(0.0, 4.0, 0.05) var wind_speed: float = 1.0
+@export_range(0.0, 3.0, 0.05) var gust_strength: float = 0.6
+## Lets light under platforms in the open (no background wall)
+@export var open_air_light: bool = true
+var _steps: Array = [] # [position, age] of recent footsteps
+var _last_step = Vector2.ZERO
 var biome_noise = FastNoiseLite.new()
 var saplings: Dictionary = {} # cell -> seconds left
 const BLOCK_SOURCE := 10
@@ -420,8 +428,9 @@ func cache_tile_sources() -> void:
 func _apply_sway(block: BlockData) -> void:
 	var sway_material = ShaderMaterial.new()
 	sway_material.shader = preload("res://shaders/leaf_sway.gdshader")
-	sway_material.set_shader_parameter("strength", block.sway_strength * unit)
-	sway_material.set_shader_parameter("speed", block.sway_speed)
+	sway_material.set_shader_parameter("strength", block.sway_strength * unit * wind_strength)
+	sway_material.set_shader_parameter("speed", block.sway_speed * wind_speed)
+	sway_material.set_shader_parameter("gust_strength", gust_strength)
 	for layer: TileMapLayer in [self, first_layer]:
 		if layer == null:
 			continue
@@ -430,13 +439,34 @@ func _apply_sway(block: BlockData) -> void:
 		if source != null and source.has_tile(block.atlas_coords):
 			source.get_tile_data(block.atlas_coords, 0).material = sway_material
 
+## Bends grass around the player and leaves a wobble behind.
+func _update_plants(delta: float) -> void:
+	if player == null or _plant_materials.is_empty():
+		return
+	var feet: Vector2 = player.global_position + Vector2(0, 18.0 - block_size * 0.5)
+	if feet.distance_to(_last_step) > block_size * 0.4:
+		_last_step = feet
+		_steps.push_front([feet, 0.0])
+		if _steps.size() > 8:
+			_steps.pop_back()
+	var data = PackedVector4Array()
+	data.resize(8)
+	for i in _steps.size():
+		_steps[i][1] += delta
+		var fade = 1.0 if _steps[i][1] < 2.0 else 0.0
+		data[i] = Vector4(_steps[i][0].x, _steps[i][0].y, _steps[i][1], fade)
+	for plant_material in _plant_materials:
+		plant_material.set_shader_parameter("player_world", feet)
+		plant_material.set_shader_parameter("steps", data)
+
 func _apply_plant(block: BlockData) -> void:
 	var source = tile_set.get_source(resolve_source(block.source_id, default_source_id, tile_set)) as TileSetAtlasSource
 	var data = source.get_tile_data(block.atlas_coords, 0)
 	var sway_material = ShaderMaterial.new()
 	sway_material.shader = preload("res://shaders/plant_sway.gdshader")
-	sway_material.set_shader_parameter("strength", block.sway_strength * art_tile / 16.0)
-	sway_material.set_shader_parameter("speed", block.sway_speed)
+	sway_material.set_shader_parameter("strength", block.sway_strength * art_tile / 16.0 * wind_strength)
+	sway_material.set_shader_parameter("gust_strength", gust_strength)
+	sway_material.set_shader_parameter("speed", block.sway_speed * wind_speed)
 	sway_material.set_shader_parameter("bend_strength", block.bend_strength * art_tile / 16.0)
 	sway_material.set_shader_parameter("tile_px", float(art_tile))
 	sway_material.set_shader_parameter("bend_radius", block.bend_radius * block_size / 8.0)
@@ -609,9 +639,10 @@ const LIGHT_LEAF := 2
 const LIGHT_UNLOADED := 255
 
 ## Returns Vector2i(kind, emission) for one cell.
-func _light_cell(cell: Vector2i) -> Vector2i:
+func _light_cell(cell: Vector2i) -> Vector3i:
 	var kind = LIGHT_AIR
 	var emit = 0
+	var wall = 0
 	var source = get_cell_source_id(cell)
 	if source != -1:
 		var key = _light_key(source, get_cell_atlas_coords(cell))
@@ -620,21 +651,25 @@ func _light_cell(cell: Vector2i) -> Vector2i:
 	if first_layer != null:
 		var back = first_layer.get_cell_source_id(cell)
 		if back != -1:
+			wall = 1
 			emit = maxi(emit, light_source_lookup.get(_light_key(back, first_layer.get_cell_atlas_coords(cell)), 0))
-	return Vector2i(kind, emit)
+	return Vector3i(kind, emit, wall)
 
 func _build_light_cache(chunk: Vector2i) -> Array:
 	var kinds = PackedByteArray()
 	var emits = PackedByteArray()
+	var walls = PackedByteArray()
 	kinds.resize(chunk_width * chunk_height)
 	emits.resize(chunk_width * chunk_height)
+	walls.resize(chunk_width * chunk_height)
 	var origin = Vector2i(chunk.x * chunk_width, chunk.y * chunk_height)
 	for y in range(chunk_height):
 		for x in range(chunk_width):
 			var info = _light_cell(origin + Vector2i(x, y))
 			kinds[y * chunk_width + x] = info.x
 			emits[y * chunk_width + x] = info.y
-	return [kinds, emits]
+			walls[y * chunk_width + x] = info.z
+	return [kinds, emits, walls]
 
 func is_cell_loaded(cell: Vector2i) -> bool:
 	return loaded_chunks.has(Vector2i(floori(float(cell.x) / chunk_width), floori(float(cell.y) / chunk_height)))
@@ -680,6 +715,7 @@ func _on_cell_edited(cell: Vector2i) -> void:
 		var i = (cell.y - chunk.y * chunk_height) * chunk_width + (cell.x - chunk.x * chunk_width)
 		chunk_light_cache[chunk][0][i] = info.x
 		chunk_light_cache[chunk][1][i] = info.y
+		chunk_light_cache[chunk][2][i] = info.z
 	lighting_dirty = true
 	lighting_update_delay = 0.0
 
@@ -712,6 +748,7 @@ func _update_lighting_if_needed() -> void:
 
 	var kinds = PackedByteArray()
 	var emits = PackedByteArray()
+	var walls = PackedByteArray()
 	for y in range(height):
 		var cy = lo.y + floori(float(y) / chunk_height)
 		var start = (y % chunk_height) * chunk_width
@@ -720,9 +757,11 @@ func _update_lighting_if_needed() -> void:
 			if loaded_chunks.has(chunk):
 				kinds.append_array(chunk_light_cache[chunk][0].slice(start, start + chunk_width))
 				emits.append_array(chunk_light_cache[chunk][1].slice(start, start + chunk_width))
+				walls.append_array(chunk_light_cache[chunk][2].slice(start, start + chunk_width))
 			else:
 				kinds.append_array(unloaded)
 				emits.append_array(no_emit)
+				walls.append_array(no_emit)
 
 	var surface = PackedInt32Array()
 	surface.resize(width)
@@ -730,7 +769,7 @@ func _update_lighting_if_needed() -> void:
 		surface[x] = get_column_surface_info(min_x + x).x
 
 	var job = {
-		"kinds": kinds, "emits": emits, "surface": surface,
+		"kinds": kinds, "emits": emits, "walls": walls, "open_air": open_air_light, "surface": surface,
 		"width": width, "height": height, "min_y": min_y,
 		"sun": sunlight_level, "canopy": canopy_min_light,
 		"origin": map_to_local(Vector2i(min_x, min_y)) - Vector2(tile_size, tile_size) * 0.5,
@@ -764,6 +803,15 @@ func _compute_light(job: Dictionary) -> void:
 			if kind == LIGHT_LEAF:
 				sun = maxi(sun - 1, mini(job.canopy, job.sun))
 			values[i] = sun
+
+	# Above the natural ground, a cell with no background wall is open sky.
+	if job.open_air:
+		var walls: PackedByteArray = job.walls
+		for i in range(count):
+			if walls[i] == 0 and (kinds[i] == LIGHT_AIR or kinds[i] == LIGHT_LEAF):
+				@warning_ignore("integer_division")
+				if job.min_y + i / width < surface[i % width]:
+					values[i] = maxi(values[i], job.sun)
 
 	for i in range(count):
 		if emits[i] > values[i]:
@@ -932,9 +980,7 @@ func _process(delta: float) -> void:
 	process_unload_stream()
 	_apply_light_result()
 	_update_saplings(delta)
-	if player != null:
-		for plant_material in _plant_materials:
-			plant_material.set_shader_parameter("player_world", player.global_position + Vector2(0, 18.0 - block_size * 0.5))
+	_update_plants(delta)
 	if lighting_update_delay > 0.0:
 		lighting_update_delay = maxf(0.0, lighting_update_delay - delta)
 	if lighting_update_delay <= 0.0 and load_queue.is_empty() and unload_queue.is_empty() and not chunk_load_active and not chunk_unload_active:

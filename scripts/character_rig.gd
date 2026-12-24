@@ -154,6 +154,8 @@ func _update_action(delta: float, enabled: bool) -> void:
 		for key in key_animations:
 			if Input.is_key_pressed(int(key)):
 				wanted = StringName(key_animations[key])
+	if item != null and builder.get("bow_charge") > 0.0:
+		wanted = item.bow_hold_animation
 	if wanted == &"" and item != null:
 		wanted = item.hold_animation
 
